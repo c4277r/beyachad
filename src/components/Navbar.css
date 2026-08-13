@@ -1,0 +1,240 @@
+@import url('https://fonts.googleapis.com/css2?family=Gveret+Levin&display=swap');
+
+:root {
+    /* צבעים מקוריים - ללא שינוי */
+    --logo-text-color: #43124e;
+    /* הצבע של האותיות בלוגו */
+    --logo-bg-color: #e6dcbe;
+    /* צבע הרקע של הלוגו / הכפתור */
+    --logo-bg-hover: #f4efe4;
+    /* צבע רקע בלחיצה/רחיפה */
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    /* מציב את האביזרים בחלק העליון של הסרגל */
+    padding: 16px 32px 32px 32px;
+    /* החזרת ה-padding התחתון לגודל רגיל */
+    background-color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    direction: rtl;
+    /* יישור מימין לשמאל */
+    position: relative;
+    /* מאפשר מיקום מוחלט של אלמנטים בתוכו */
+}
+
+.navbar-logo-container {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    z-index: 1;
+    /* מבטיח שהלוגו יהיה מעל הכיתוב הממורכז אם הם חופפים */
+}
+
+/* הגדרת האנימציה ללוגו - ללא שינוי */
+@keyframes logoPulse {
+    0% {
+        transform: scale(1);
+        /* גודל מקורי */
+    }
+
+    50% {
+        transform: scale(1.2);
+        /* הגדלה (20%) */
+    }
+
+    100% {
+        transform: scale(1);
+        /* חזרה לגודל מקורי */
+    }
+}
+
+/* גודל הלוגו והחלת האנימציה - ללא שינוי */
+.navbar-logo {
+    width: 7cm;
+    height: 7cm;
+    object-fit: contain;
+    animation: logoPulse 4s ease-in-out infinite;
+    transform-origin: center center;
+}
+
+.navbar-brand-name {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--logo-text-color);
+}
+
+/* קונטיינר עבור הכפתורים בלבד */
+.navbar-menu-container {
+    display: flex;
+    align-items: flex-start;
+    z-index: 1;
+    /* מבטיח שהכפתורים יהיו מעל הכיתוב הממורכז אם הם חופפים */
+}
+
+.navbar-menu {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    /* מציב את הכפתורים למעלה */
+    padding-top: 8px;
+    /* מרווח קל מהחלק העליון */
+}
+
+.nav-button {
+    padding: 12px 24px;
+    /* הגדלת הריפוד של הכפתור */
+    font-size: 18px;
+    /* הגדלת גודל האותיות */
+    font-weight: 600;
+    color: var(--logo-text-color);
+    /* צבע האותיות של הלוגו */
+    background-color: var(--logo-bg-color);
+    /* צבע הרקע של הלוגו */
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.nav-button:hover {
+    background-color: var(--logo-bg-hover);
+    transform: translateY(-2px);
+    /* אפקט הרמה קל ברחיפה */
+}
+
+.nav-button:active {
+    transform: translateY(0);
+}
+
+/* --- הגדרות עבור הכיתוב הממורכז והאנימציה שלו --- */
+
+/* הגדרת האנימציה לכניסת אות (מימין לשמאל עם דהייה) */
+@keyframes letterIn {
+    from {
+        opacity: 0;
+        transform: translateX(15px);
+        /* התחלה קצת מימין */
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+        /* הגעה למיקום הסופי */
+    }
+}
+
+/* מיקום ועיצוב הכיתוב הממורכז */
+.navbar-subtitle.animate-text {
+    font-size: 45px;
+    /* גודל כיתוב */
+    color: var(--logo-text-color);
+    font-weight: 700;
+    font-family: 'Gveret Levin', cursive;
+
+    /* מיקום מוחלט למרכוז מלא (אנכי ואופקי) במרכז ה-Navbar */
+    position: absolute;
+    left: 50%;
+    /* הזזה ל-50% מהרוחב */
+    top: 50%;
+    /* הזזה ל-50% מהגובה */
+    transform: translate(-50%, -50%);
+    /* ממרכז את האלמנט בדיוק באמצע */
+
+    white-space: nowrap;
+    /* מונע שבירת שורות */
+    z-index: 0;
+    /* מציב אותו מתחת ללוגו ולכפתורים אם יש חפיפה */
+}
+
+/* הגדרת האנימציה עבור כל span (אות) */
+.animate-text span {
+    display: inline-block;
+    /* מאפשר הפעלת transform על ה-span */
+    opacity: 0;
+    /* הסתרה ראשונית */
+    animation: letterIn 0.3s ease-out forwards;
+    /* הפעלת האנימציה */
+}
+
+/* הגדרת איחור (delay) עבור כל אות בנפרד */
+.animate-text span:nth-child(1) {
+    animation-delay: 0.05s;
+}
+
+.animate-text span:nth-child(2) {
+    animation-delay: 0.10s;
+}
+
+.animate-text span:nth-child(3) {
+    animation-delay: 0.15s;
+}
+
+.animate-text span:nth-child(4) {
+    animation-delay: 0.20s;
+}
+
+.animate-text span:nth-child(5) {
+    animation-delay: 0.25s;
+}
+
+/* רווח */
+.animate-text span:nth-child(6) {
+    animation-delay: 0.30s;
+}
+
+.animate-text span:nth-child(7) {
+    animation-delay: 0.35s;
+}
+
+.animate-text span:nth-child(8) {
+    animation-delay: 0.40s;
+}
+
+.animate-text span:nth-child(9) {
+    animation-delay: 0.45s;
+}
+
+.animate-text span:nth-child(10) {
+    animation-delay: 0.50s;
+}
+
+/* רווח */
+.animate-text span:nth-child(11) {
+    animation-delay: 0.55s;
+}
+
+.animate-text span:nth-child(12) {
+    animation-delay: 0.60s;
+}
+
+.animate-text span:nth-child(13) {
+    animation-delay: 0.65s;
+}
+
+/* רווח */
+.animate-text span:nth-child(14) {
+    animation-delay: 0.70s;
+}
+
+.animate-text span:nth-child(15) {
+    animation-delay: 0.75s;
+}
+
+.animate-text span:nth-child(16) {
+    animation-delay: 0.80s;
+}
+
+.animate-text span:nth-child(17) {
+    animation-delay: 0.85s;
+}
+
+.animate-text span:nth-child(18) {
+    animation-delay: 0.90s;
+}
+
+.animate-text span:nth-child(19) {
+    animation-delay: 0.95s;
+}
