@@ -1,0 +1,304 @@
+:root {
+  --logo-text-color: #43124e;
+  --logo-bg-color: #e6dcbe;
+  --logo-bg-hover: #f4efe4;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.home-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  direction: rtl;
+}
+
+/* סידור הלוגו והטקסט בשורה אחת במקום טור */
+.home-hero {
+  display: flex;
+  flex-direction: row;
+  /* מציב את האלמנטים שורה לצד שורה */
+  align-items: center;
+  /* ממרכז את הטקסט בדיוק בקו האמצע האנכי של הלוגו */
+  justify-content: flex-start;
+  /* הצמדה לצד ימין (בהתאם ל-RTL) */
+  padding: 40px 60px;
+  /* מרווח מסביב */
+  gap: 32px;
+  /* מרווח בין הלוגו לבין הכיתוב */
+}
+
+.home-logo-container {
+  margin-bottom: 0;
+  /* ביטול הרווח התחתון שהיה קודם */
+  display: flex;
+  align-items: center;
+}
+
+@keyframes logoPulse {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.home-logo {
+  width: 7cm;
+  height: 7cm;
+  object-fit: contain;
+  animation: logoPulse 4s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+@keyframes letterIn {
+  from {
+    opacity: 0;
+    transform: translateX(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.home-subtitle.animate-text {
+  font-size: 45px;
+  color: var(--logo-text-color);
+  font-weight: 700;
+  font-family: 'Gveret Levin', cursive;
+  white-space: nowrap;
+}
+
+.animate-text span {
+  display: inline-block;
+  opacity: 0;
+  animation: letterIn 0.3s ease-out forwards;
+}
+
+.animate-text span:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.animate-text span:nth-child(2) {
+  animation-delay: 0.10s;
+}
+
+.animate-text span:nth-child(3) {
+  animation-delay: 0.15s;
+}
+
+.animate-text span:nth-child(4) {
+  animation-delay: 0.20s;
+}
+
+.animate-text span:nth-child(5) {
+  animation-delay: 0.25s;
+}
+
+.animate-text span:nth-child(6) {
+  animation-delay: 0.30s;
+}
+
+.animate-text span:nth-child(7) {
+  animation-delay: 0.35s;
+}
+
+.animate-text span:nth-child(8) {
+  animation-delay: 0.40s;
+}
+
+.animate-text span:nth-child(9) {
+  animation-delay: 0.45s;
+}
+
+.animate-text span:nth-child(10) {
+  animation-delay: 0.50s;
+}
+
+.animate-text span:nth-child(11) {
+  animation-delay: 0.55s;
+}
+
+.animate-text span:nth-child(12) {
+  animation-delay: 0.60s;
+}
+
+.animate-text span:nth-child(13) {
+  animation-delay: 0.65s;
+}
+
+.animate-text span:nth-child(14) {
+  animation-delay: 0.70s;
+}
+
+.animate-text span:nth-child(15) {
+  animation-delay: 0.75s;
+}
+
+.animate-text span:nth-child(16) {
+  animation-delay: 0.80s;
+}
+
+.animate-text span:nth-child(17) {
+  animation-delay: 0.85s;
+}
+
+.animate-text span:nth-child(18) {
+  animation-delay: 0.90s;
+}
+
+.animate-text span:nth-child(19) {
+  animation-delay: 0.95s;
+}
+
+/* עיצוב סקשן אודותינו */
+.about-section {
+  padding: 60px 80px;
+  background-color: rgba(230, 220, 190, 0.2);
+  text-align: center;
+  scroll-margin-top: 80px;
+  /* המרווח שמונע מה-Navbar להסתיר את הכותרת בלחיצה */
+}
+
+.about-title {
+  font-size: 50px;
+  color: var(--logo-text-color);
+  margin-bottom: 24px;
+  font-weight: 700;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.about-text {
+  font-size: 20px;
+  line-height: 1.8;
+  color: var(--logo-text-color);
+  max-width: 900px;
+  margin: 0 auto;
+  font-weight: 700;
+  font-family: serif;
+}
+
+/* ===================================================
+   עיצוב סקשן העשייה שלנו (Our Work)
+   =================================================== */
+
+.work-section {
+  padding: 80px 40px;
+  background-color: #fdfcf7; /* גוון פנינה */
+  text-align: center;
+  scroll-margin-top: 80px;
+}
+
+/* כותרת עם עיטור עדין בסגול */
+.work-header {
+  display: inline-block;
+  position: relative;
+  padding: 15px 40px;
+  margin-bottom: 50px;
+  border-top: 2px solid var(--logo-text-color);
+  border-bottom: 2px solid var(--logo-text-color);
+}
+
+.work-title {
+  font-size: 38px;
+  color: var(--logo-text-color);
+  font-weight: 700;
+  margin: 0;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+/* גריד הכרטיסים */
+.cards-grid {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+/* אפקט היפוך (Flip Card) */
+.flip-card {
+  background-color: transparent;
+  width: 300px;
+  height: 380px;
+  perspective: 1000px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+  box-shadow: 0 4px 15px rgba(67, 18, 78, 0.15);
+  border-radius: 15px;
+}
+
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* צד קדמי */
+.flip-card-front {
+  background-color: #ffffff;
+  border: 1px solid var(--logo-bg-color);
+}
+
+.image-placeholder {
+  width: 100%;
+  height: 220px;
+  background-color: var(--logo-bg-hover);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--logo-text-color);
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.card-front-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--logo-text-color);
+  font-family: serif;
+}
+
+/* צד אחורי */
+.flip-card-back {
+  background-color: var(--logo-text-color);
+  color: #ffffff;
+  transform: rotateY(180deg);
+}
+
+.card-back-text {
+  font-size: 18px;
+  line-height: 1.6;
+  font-family: serif;
+}
