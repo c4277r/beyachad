@@ -40,7 +40,7 @@ export const Home: React.FC = () => {
       {/* section העשייה שלנו */}
       <section id="our-work" className="work-section">
         <div className="work-header">
-          <h2 className="work-title">ככה העמותה שלנו משמחת ומחזקת ילדים</h2>
+          <h2 className="work-title">ככה העמותה שלנו משמחת ומחזקת ילדים:</h2>
         </div>
 
         <div className="cards-grid">
