@@ -35,6 +35,13 @@ export const Navbar: React.FC = () => {
 
         <button 
           className="nav-button" 
+          onClick={() => scrollToSection('Recommendations')}
+        >
+        המלצות
+        </button>
+
+        <button 
+          className="nav-button" 
           onClick={() => scrollToSection('faq')}
         >
           שאלות ותשובות
