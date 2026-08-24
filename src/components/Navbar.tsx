@@ -1,11 +1,22 @@
 import React from 'react';
 import './Navbar.css';
 
-export const Navbar: React.FC = () => {
+interface NavbarProps {
+  onOpenContact?: () => void;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const handleContactClick = () => {
+    scrollToSection('contact');
+    if (onOpenContact) {
+      onOpenContact();
     }
   };
 
@@ -35,9 +46,9 @@ export const Navbar: React.FC = () => {
 
         <button 
           className="nav-button" 
-          onClick={() => scrollToSection('Recommendations')}
+          onClick={() => scrollToSection('words-of-kids')}
         >
-        המלצות
+          המלצות
         </button>
 
         <button 
@@ -49,7 +60,7 @@ export const Navbar: React.FC = () => {
 
         <button 
           className="nav-button" 
-          onClick={() => scrollToSection('contact')}
+          onClick={handleContactClick}
         >
           צור קשר
         </button>
