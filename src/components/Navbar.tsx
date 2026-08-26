@@ -14,7 +14,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
   };
 
   const handleContactClick = () => {
-    scrollToSection('contact');
+    // הפונקציה מפעילה רק את פתיחת המודאל ללא גלילת הדף
     if (onOpenContact) {
       onOpenContact();
     }

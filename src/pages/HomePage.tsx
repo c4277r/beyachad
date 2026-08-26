@@ -5,35 +5,45 @@ import logoImg from '../images/logo.png';
 import './stylepages/HomePage.css';
 
 interface IContactInput {
-  fullName: string;
+  firstName: string;
+  lastName: string;
   email: string;
   phone: string;
   message: string;
 }
 
 export const Home: React.FC = () => {
-  // מצב לפתיחה וסגירה של חלון ה-Modal
+  // מצב לפתיחה וסגירה של חלון ה-Modal דרך ה-Navbar
   const [isContactOpen, setIsContactOpen] = useState(false);
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitSuccessful },
-    reset,
-  } = useForm<IContactInput>();
+  // useForm עבור טופס ה-Modal
+  const modalForm = useForm<IContactInput>();
 
-  const onSubmit: SubmitHandler<IContactInput> = (data) => {
-    console.log('נתוני הטופס שנשלחו:', data);
-    reset();
-    // ניתן לסגור את החלון לאחר מספר שניות או להשאיר פתוח להודעת הצלחה
+  // useForm עבור הטופס הקבוע בתחתית העמוד
+  const bottomForm = useForm<IContactInput>();
+
+  const onSubmitModal: SubmitHandler<IContactInput> = (data) => {
+    console.log('נתוני טופס Modal שנשלחו:', data);
+    modalForm.reset();
   };
 
-  const handleOpenContact = () => setIsContactOpen(true);
-  const handleCloseContact = () => setIsContactOpen(false);
+  const onSubmitBottom: SubmitHandler<IContactInput> = (data) => {
+    console.log('נתוני טופס תחתית העמוד שנשלחו:', data);
+    bottomForm.reset();
+  };
+
+  const handleOpenContact = () => {
+    setIsContactOpen(true);
+  };
+
+  const handleCloseContact = () => {
+    setIsContactOpen(false);
+    modalForm.reset();
+  };
 
   return (
     <div className="home-container">
-      {/* מעבירים ל-Navbar את פונקציית הפתיחה במידה ויש שם כפתור "צור קשר" */}
+      {/* מעבירים ל-Navbar את פונקציית הפתיחה בלבד */}
       <Navbar onOpenContact={handleOpenContact} />
 
       {/* Hero Section */}
@@ -107,7 +117,7 @@ export const Home: React.FC = () => {
               </div>
               <div className="flip-card-back">
                 <p className="card-back-text">
-                  מארגנים ימי שיא, סדנאות חווייתיות ואירועים מיוחדים כדי להעניק לילדים רגעים של שמחה וגיבוש.
+                  מארגנים ימי שיא, סדנאות חווייתיים ואירועים מיוחדים כדי להעניק לילדים רגעים של שמחה וגיבוש.
                 </p>
               </div>
             </div>
@@ -251,14 +261,106 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* סעיף צור קשר בתחתית הדף הראשי */}
+      {/* סעיף צור קשר גלוי ופתוח בתחתית הדף */}
       <section id="contact" className="contact-section">
-        <button className="open-contact-btn" onClick={handleOpenContact}>
-          לחץ כאן ליצירת קשר
-        </button>
+        <div className="contact-card">
+          <h2 className="contact-title">לכל שאלה מוזמנים ליצור איתנו קשר</h2>
+          <p className="contact-subtitle">
+            אנחנו כאן לכל פנייה, שרבוט או מחשבה. נשמח לחזור אליכם בהקדם!
+          </p>
+
+          {bottomForm.formState.isSubmitSuccessful && (
+            <div className="success-message">
+              הודעתך נשלחה בהצלחה! נחזור אליך בהקדם.
+            </div>
+          )}
+
+          <form onSubmit={bottomForm.handleSubmit(onSubmitBottom)} className="contact-form" noValidate>
+            <div className="form-group">
+              <input
+                id="bottom-firstName"
+                type="text"
+                placeholder="שם פרטי"
+                {...bottomForm.register('firstName', { required: 'שדה חובה' })}
+                className={bottomForm.formState.errors.firstName ? 'input-error' : ''}
+              />
+              {bottomForm.formState.errors.firstName && (
+                <span className="error-msg">{bottomForm.formState.errors.firstName.message}</span>
+              )}
+            </div>
+
+            <div className="form-group">
+              <input
+                id="bottom-lastName"
+                type="text"
+                placeholder="שם משפחה"
+                {...bottomForm.register('lastName', { required: 'שדה חובה' })}
+                className={bottomForm.formState.errors.lastName ? 'input-error' : ''}
+              />
+              {bottomForm.formState.errors.lastName && (
+                <span className="error-msg">{bottomForm.formState.errors.lastName.message}</span>
+              )}
+            </div>
+
+            <div className="form-group">
+              <input
+                id="bottom-email"
+                type="email"
+                placeholder="אימייל"
+                {...bottomForm.register('email', {
+                  required: 'שדה חובה',
+                  pattern: {
+                    value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+                    message: 'כתובת אימייל לא תקינה',
+                  },
+                })}
+                className={bottomForm.formState.errors.email ? 'input-error' : ''}
+              />
+              {bottomForm.formState.errors.email && (
+                <span className="error-msg">{bottomForm.formState.errors.email.message}</span>
+              )}
+            </div>
+
+            <div className="form-group">
+              <input
+                id="bottom-phone"
+                type="tel"
+                placeholder="מספר טלפון"
+                {...bottomForm.register('phone', {
+                  required: 'שדה חובה',
+                  pattern: {
+                    value: /^0\d{8,9}$/,
+                    message: 'מספר טלפון לא תקין',
+                  },
+                })}
+                className={bottomForm.formState.errors.phone ? 'input-error' : ''}
+              />
+              {bottomForm.formState.errors.phone && (
+                <span className="error-msg">{bottomForm.formState.errors.phone.message}</span>
+              )}
+            </div>
+
+            <div className="form-group">
+              <textarea
+                id="bottom-message"
+                rows={4}
+                placeholder="כתוב את הודעתך כאן..."
+                {...bottomForm.register('message', { required: 'שדה חובה' })}
+                className={bottomForm.formState.errors.message ? 'input-error' : ''}
+              />
+              {bottomForm.formState.errors.message && (
+                <span className="error-msg">{bottomForm.formState.errors.message.message}</span>
+              )}
+            </div>
+
+            <button type="submit" className="contact-submit-btn">
+              שלח הודעה
+            </button>
+          </form>
+        </div>
       </section>
 
-      {/* חלון קופץ (Modal) מעל הדף */}
+      {/* חלון קופץ (Modal) - נפתח בעת לחיצה ב-Navbar */}
       {isContactOpen && (
         <div className="modal-overlay" onClick={handleCloseContact}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
@@ -271,71 +373,88 @@ export const Home: React.FC = () => {
               אנחנו כאן לכל פנייה, שרבוט או מחשבה. נשמח לחזור אליכם בהקדם!
             </p>
 
-            {isSubmitSuccessful && (
+            {modalForm.formState.isSubmitSuccessful && (
               <div className="success-message">
                 הודעתך נשלחה בהצלחה! נחזור אליך בהקדם.
               </div>
             )}
 
-            <form onSubmit={handleSubmit(onSubmit)} className="contact-form" noValidate>
+            <form onSubmit={modalForm.handleSubmit(onSubmitModal)} className="contact-form" noValidate>
               <div className="form-group">
-                <label htmlFor="fullName">שם מלא</label>
                 <input
-                  id="fullName"
+                  id="modal-firstName"
                   type="text"
-                  placeholder="הכנס שם מלא"
-                  {...register('fullName', { required: 'שדה חובה' })}
-                  className={errors.fullName ? 'input-error' : ''}
+                  placeholder="שם פרטי"
+                  {...modalForm.register('firstName', { required: 'שדה חובה' })}
+                  className={modalForm.formState.errors.firstName ? 'input-error' : ''}
                 />
-                {errors.fullName && <span className="error-msg">{errors.fullName.message}</span>}
+                {modalForm.formState.errors.firstName && (
+                  <span className="error-msg">{modalForm.formState.errors.firstName.message}</span>
+                )}
               </div>
 
               <div className="form-group">
-                <label htmlFor="email">דוא"ל</label>
                 <input
-                  id="email"
+                  id="modal-lastName"
+                  type="text"
+                  placeholder="שם משפחה"
+                  {...modalForm.register('lastName', { required: 'שדה חובה' })}
+                  className={modalForm.formState.errors.lastName ? 'input-error' : ''}
+                />
+                {modalForm.formState.errors.lastName && (
+                  <span className="error-msg">{modalForm.formState.errors.lastName.message}</span>
+                )}
+              </div>
+
+              <div className="form-group">
+                <input
+                  id="modal-email"
                   type="email"
-                  placeholder="example@domain.com"
-                  {...register('email', {
+                  placeholder="אימייל"
+                  {...modalForm.register('email', {
                     required: 'שדה חובה',
                     pattern: {
                       value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
                       message: 'כתובת אימייל לא תקינה',
                     },
                   })}
-                  className={errors.email ? 'input-error' : ''}
+                  className={modalForm.formState.errors.email ? 'input-error' : ''}
                 />
-                {errors.email && <span className="error-msg">{errors.email.message}</span>}
+                {modalForm.formState.errors.email && (
+                  <span className="error-msg">{modalForm.formState.errors.email.message}</span>
+                )}
               </div>
 
               <div className="form-group">
-                <label htmlFor="phone">מספר טלפון</label>
                 <input
-                  id="phone"
+                  id="modal-phone"
                   type="tel"
-                  placeholder="050-0000000"
-                  {...register('phone', {
+                  placeholder="טלפון"
+                  {...modalForm.register('phone', {
                     required: 'שדה חובה',
                     pattern: {
                       value: /^0\d{8,9}$/,
                       message: 'מספר טלפון לא תקין',
                     },
                   })}
-                  className={errors.phone ? 'input-error' : ''}
+                  className={modalForm.formState.errors.phone ? 'input-error' : ''}
                 />
-                {errors.phone && <span className="error-msg">{errors.phone.message}</span>}
+                {modalForm.formState.errors.phone && (
+                  <span className="error-msg">{modalForm.formState.errors.phone.message}</span>
+                )}
               </div>
 
               <div className="form-group">
-                <label htmlFor="message">הודעה</label>
                 <textarea
-                  id="message"
+                  id="modal-message"
                   rows={4}
                   placeholder="כתוב את הודעתך כאן..."
-                  {...register('message', { required: 'שדה חובה' })}
-                  className={errors.message ? 'input-error' : ''}
+                  {...modalForm.register('message', { required: 'שדה חובה' })}
+                  className={modalForm.formState.errors.message ? 'input-error' : ''}
                 />
-                {errors.message && <span className="error-msg">{errors.message.message}</span>}
+                {modalForm.formState.errors.message && (
+                  <span className="error-msg">{modalForm.formState.errors.message.message}</span>
+                )}
               </div>
 
               <button type="submit" className="contact-submit-btn">

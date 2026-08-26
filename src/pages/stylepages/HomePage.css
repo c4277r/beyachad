@@ -15,24 +15,18 @@ html {
   direction: rtl;
 }
 
-/* סידור הלוגו והטקסט בשורה אחת במקום טור */
+/* Hero Section */
 .home-hero {
   display: flex;
   flex-direction: row;
-  /* מציב את האלמנטים שורה לצד שורה */
   align-items: center;
-  /* ממרכז את הטקסט בדיוק בקו האמצע האנכי של הלוגו */
   justify-content: flex-start;
-  /* הצמדה לצד ימין (בהתאם ל-RTL) */
   padding: 40px 60px;
-  /* מרווח מסביב */
   gap: 32px;
-  /* מרווח בין הלוגו לבין הכיתוב */
 }
 
 .home-logo-container {
   margin-bottom: 0;
-  /* ביטול הרווח התחתון שהיה קודם */
   display: flex;
   align-items: center;
 }
@@ -41,11 +35,9 @@ html {
   0% {
     transform: scale(1);
   }
-
   50% {
     transform: scale(1.1);
   }
-
   100% {
     transform: scale(1);
   }
@@ -64,7 +56,6 @@ html {
     opacity: 0;
     transform: translateX(15px);
   }
-
   to {
     opacity: 1;
     transform: translateX(0);
@@ -85,81 +76,25 @@ html {
   animation: letterIn 0.3s ease-out forwards;
 }
 
-.animate-text span:nth-child(1) {
-  animation-delay: 0.05s;
-}
-
-.animate-text span:nth-child(2) {
-  animation-delay: 0.10s;
-}
-
-.animate-text span:nth-child(3) {
-  animation-delay: 0.15s;
-}
-
-.animate-text span:nth-child(4) {
-  animation-delay: 0.20s;
-}
-
-.animate-text span:nth-child(5) {
-  animation-delay: 0.25s;
-}
-
-.animate-text span:nth-child(6) {
-  animation-delay: 0.30s;
-}
-
-.animate-text span:nth-child(7) {
-  animation-delay: 0.35s;
-}
-
-.animate-text span:nth-child(8) {
-  animation-delay: 0.40s;
-}
-
-.animate-text span:nth-child(9) {
-  animation-delay: 0.45s;
-}
-
-.animate-text span:nth-child(10) {
-  animation-delay: 0.50s;
-}
-
-.animate-text span:nth-child(11) {
-  animation-delay: 0.55s;
-}
-
-.animate-text span:nth-child(12) {
-  animation-delay: 0.60s;
-}
-
-.animate-text span:nth-child(13) {
-  animation-delay: 0.65s;
-}
-
-.animate-text span:nth-child(14) {
-  animation-delay: 0.70s;
-}
-
-.animate-text span:nth-child(15) {
-  animation-delay: 0.75s;
-}
-
-.animate-text span:nth-child(16) {
-  animation-delay: 0.80s;
-}
-
-.animate-text span:nth-child(17) {
-  animation-delay: 0.85s;
-}
-
-.animate-text span:nth-child(18) {
-  animation-delay: 0.90s;
-}
-
-.animate-text span:nth-child(19) {
-  animation-delay: 0.95s;
-}
+.animate-text span:nth-child(1) { animation-delay: 0.05s; }
+.animate-text span:nth-child(2) { animation-delay: 0.10s; }
+.animate-text span:nth-child(3) { animation-delay: 0.15s; }
+.animate-text span:nth-child(4) { animation-delay: 0.20s; }
+.animate-text span:nth-child(5) { animation-delay: 0.25s; }
+.animate-text span:nth-child(6) { animation-delay: 0.30s; }
+.animate-text span:nth-child(7) { animation-delay: 0.35s; }
+.animate-text span:nth-child(8) { animation-delay: 0.40s; }
+.animate-text span:nth-child(9) { animation-delay: 0.45s; }
+.animate-text span:nth-child(10) { animation-delay: 0.50s; }
+.animate-text span:nth-child(11) { animation-delay: 0.55s; }
+.animate-text span:nth-child(12) { animation-delay: 0.60s; }
+.animate-text span:nth-child(13) { animation-delay: 0.65s; }
+.animate-text span:nth-child(14) { animation-delay: 0.70s; }
+.animate-text span:nth-child(15) { animation-delay: 0.75s; }
+.animate-text span:nth-child(16) { animation-delay: 0.80s; }
+.animate-text span:nth-child(17) { animation-delay: 0.85s; }
+.animate-text span:nth-child(18) { animation-delay: 0.90s; }
+.animate-text span:nth-child(19) { animation-delay: 0.95s; }
 
 /* עיצוב סקשן אודותינו */
 .about-section {
@@ -167,7 +102,6 @@ html {
   background-color: rgba(230, 220, 190, 0.2);
   text-align: center;
   scroll-margin-top: 80px;
-  /* המרווח שמונע מה-Navbar להסתיר את הכותרת בלחיצה */
 }
 
 .about-title {
@@ -188,18 +122,14 @@ html {
   font-family: serif;
 }
 
-/* ===================================================
-   עיצוב סקשן העשייה שלנו (Our Work)
-   =================================================== */
-
+/* עיצוב סקשן העשייה שלנו */
 .work-section {
   padding: 80px 40px;
-  background-color: #fdfcf7; /* גוון פנינה */
+  background-color: #fdfcf7;
   text-align: center;
   scroll-margin-top: 80px;
 }
 
-/* כותרת עם עיטור עדין בסגול */
 .work-header {
   display: inline-block;
   position: relative;
@@ -217,7 +147,6 @@ html {
   font-family: 'Times New Roman', Times, serif;
 }
 
-/* גריד הכרטיסים */
 .cards-grid {
   display: flex;
   justify-content: center;
@@ -225,7 +154,6 @@ html {
   flex-wrap: wrap;
 }
 
-/* אפקט היפוך (Flip Card) */
 .flip-card {
   background-color: transparent;
   width: 300px;
@@ -264,7 +192,6 @@ html {
   box-sizing: border-box;
 }
 
-/* צד קדמי */
 .flip-card-front {
   background-color: #ffffff;
   border: 1px solid var(--logo-bg-color);
@@ -290,7 +217,6 @@ html {
   font-family: serif;
 }
 
-/* צד אחורי */
 .flip-card-back {
   background-color: var(--logo-text-color);
   color: #ffffff;
@@ -302,9 +228,10 @@ html {
   line-height: 1.6;
   font-family: serif;
 }
+
 /* עיצוב סקשן גלריה */
 .gallery-section {
-  background-color: #f3e8ff; /* גוון סגול עדין ונעים */
+  background-color: #f3e8ff;
   padding: 60px 20px;
   text-align: center;
 }
@@ -413,11 +340,7 @@ html {
   color: #6b21a8;
 }
 
-
-/* ===================================================
-   עיצוב סקשן שאלות ותשובות (FAQ)
-   =================================================== */
-
+/* עיצוב סקשן שאלות ותשובות (FAQ) */
 .faq-section {
   padding: 70px 20px;
   background-color: #faf8f5;
@@ -433,7 +356,6 @@ html {
   font-family: 'Times New Roman', Times, serif;
 }
 
-/* גריד של 2 כרטיסים בשורה */
 .faq-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -442,7 +364,6 @@ html {
   margin: 0 auto;
 }
 
-/* עיצוב הכרטיסים */
 .faq-card {
   background-color: #ffffff;
   border: 2px solid #e2d4ea;
@@ -459,7 +380,6 @@ html {
   box-shadow: 0 8px 25px rgba(67, 18, 78, 0.15);
 }
 
-/* ראש הכרטיס (השאלה) - רקע סגלגל */
 .faq-header {
   background-color: #f3e8ff;
   padding: 20px;
@@ -474,7 +394,6 @@ html {
   font-family: serif;
 }
 
-/* גוף הכרטיס (התשובה) */
 .faq-body {
   padding: 24px;
   flex-grow: 1;
@@ -492,17 +411,13 @@ html {
   text-align: right;
 }
 
-/* התאמה לרשת במסכים קטנים/סלולר */
 @media (max-width: 768px) {
   .faq-grid {
     grid-template-columns: 1fr;
   }
 }
 
-/* ===================================================
-   עיצוב סקשן צור קשר (Contact Us)
-   =================================================== */
-
+/* עיצוב סקשן צור קשר בתחתית */
 .contact-section {
   padding: 80px 20px;
   background-color: #f3e8ff;
@@ -548,12 +463,6 @@ html {
   display: flex;
   flex-direction: column;
   gap: 6px;
-}
-
-.form-group label {
-  font-weight: 600;
-  color: var(--logo-text-color);
-  font-size: 15px;
 }
 
 .form-group input,
@@ -615,74 +524,32 @@ html {
   font-weight: 600;
 }
 
-
-/* ===================================================
-   עיצוב חלון צור קשר (Modal Overlay)
-   =================================================== */
-
-.contact-section {
-  padding: 60px 20px;
-  text-align: center;
-  background-color: #f3e8ff;
-}
-
-.open-contact-btn {
-  background-color: var(--logo-text-color);
-  color: #ffffff;
-  border: none;
-  padding: 16px 32px;
-  font-size: 20px;
-  font-weight: 700;
-  border-radius: 30px;
-  cursor: pointer;
-  box-shadow: 0 4px 15px rgba(67, 18, 78, 0.2);
-  transition: transform 0.2s, background-color 0.2s;
-}
-
-.open-contact-btn:hover {
-  background-color: #5c1b6b;
-  transform: scale(1.05);
-}
-
-/* הלילה הכהה מאחורי החלון הקופץ */
+/* עיצוב חלון צור קשר (Modal Overlay) */
 .modal-overlay {
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-color: rgba(0, 0, 0, 0.6);
+  background-color: rgba(0, 0, 0, 0.5);
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 1000;
-  backdrop-filter: blur(4px);
 }
 
-/* תיבת המודאל במרכז המסך */
 .modal-content {
   background-color: #ffffff;
   padding: 40px;
   border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
   width: 90%;
   max-width: 550px;
   position: relative;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-  animation: fadeIn 0.3s ease-out;
+  max-height: 90vh;
+  overflow-y: auto;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* כפתור סגירה (X) */
 .modal-close-btn {
   position: absolute;
   top: 15px;
@@ -691,10 +558,10 @@ html {
   border: none;
   font-size: 28px;
   cursor: pointer;
-  color: #888;
-  transition: color 0.2s;
+  color: var(--logo-text-color);
+  line-height: 1;
 }
 
 .modal-close-btn:hover {
-  color: #000;
+  color: #5c1b6b;
 }
