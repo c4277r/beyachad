@@ -2,6 +2,21 @@ import React, { useState } from 'react';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import Navbar from '../components/Navbar';
 import logoImg from '../images/logo.png';
+
+// יבוא 12 התמונות מתיקיית images
+import img0 from '../images/activity.png';
+import img1 from '../images/activity1.png';
+import img2 from '../images/activity2.png';
+import img3 from '../images/activity3.png';
+import img4 from '../images/activity4.png';
+import img5 from '../images/activity5.png';
+import img6 from '../images/activity6.png';
+import img7 from '../images/activity7.png';
+import img9 from '../images/activity9.png';
+import img10 from '../images/activity10.png';
+import img11 from '../images/activity11.png';
+import img12 from '../images/activity12.png';
+
 import './stylepages/HomePage.css';
 
 interface IContactInput {
@@ -22,9 +37,26 @@ export const Home: React.FC = () => {
   // useForm עבור הטופס הקבוע בתחתית העמוד
   const bottomForm = useForm<IContactInput>();
 
+  // מערך 12 התמונות לגלריה
+  const galleryImages = [
+    { id: 0, src: img0, alt: 'עמותה בפעילות ' },
+    { id: 1, src: img1, alt: 'עמותה בפעילות 1' },
+    { id: 2, src: img2, alt: 'עמותה בפעילות 2' },
+    { id: 3, src: img3, alt: 'עמותה בפעילות 3' },
+    { id: 4, src: img4, alt: 'עמותה בפעילות 4' },
+    { id: 5, src: img5, alt: 'עמותה בפעילות 5' },
+    { id: 6, src: img6, alt: 'עמותה בפעילות 6' },
+    { id: 7, src: img7, alt: 'עמותה בפעילות 7' },
+    { id: 9, src: img9, alt: 'עמותה בפעילות 9' },
+    { id: 10, src: img10, alt: 'עמותה בפעילות 10' },
+    { id: 11, src: img11, alt: 'עמותה בפעילות 11' },
+    { id: 12, src: img12, alt: 'עמותה בפעילות 12' },
+  ];
+
   const onSubmitModal: SubmitHandler<IContactInput> = (data) => {
     console.log('נתוני טופס Modal שנשלחו:', data);
     modalForm.reset();
+    setIsContactOpen(false);
   };
 
   const onSubmitBottom: SubmitHandler<IContactInput> = (data) => {
@@ -43,7 +75,7 @@ export const Home: React.FC = () => {
 
   return (
     <div className="home-container">
-      {/* מעבירים ל-Navbar את פונקציית הפתיחה בלבד */}
+      {/* מעבירים ל-Navbar את פונקציית הפתיחה */}
       <Navbar onOpenContact={handleOpenContact} />
 
       {/* Hero Section */}
@@ -82,7 +114,9 @@ export const Home: React.FC = () => {
           <div className="flip-card">
             <div className="flip-card-inner">
               <div className="flip-card-front">
-                <div className="image-placeholder">תמונה 1</div>
+                <div className="card-image-wrapper">
+                  <img src={img1} alt="תמיכה חומרית" className="card-img" />
+                </div>
                 <div className="card-front-title">תמיכה חומרית וציוד</div>
               </div>
               <div className="flip-card-back">
@@ -97,7 +131,9 @@ export const Home: React.FC = () => {
           <div className="flip-card">
             <div className="flip-card-inner">
               <div className="flip-card-front">
-                <div className="image-placeholder">תמונה 2</div>
+                <div className="card-image-wrapper">
+                  <img src={img2} alt="חונכות וזמן איכות" className="card-img" />
+                </div>
                 <div className="card-front-title">חונכות וזמן איכות</div>
               </div>
               <div className="flip-card-back">
@@ -112,7 +148,9 @@ export const Home: React.FC = () => {
           <div className="flip-card">
             <div className="flip-card-inner">
               <div className="flip-card-front">
-                <div className="image-placeholder">תמונה 3</div>
+                <div className="card-image-wrapper">
+                  <img src={img3} alt="פעילויות וימי כיף" className="card-img" />
+                </div>
                 <div className="card-front-title">פעילויות וימי כיף</div>
               </div>
               <div className="flip-card-back">
@@ -127,7 +165,9 @@ export const Home: React.FC = () => {
           <div className="flip-card">
             <div className="flip-card-inner">
               <div className="flip-card-front">
-                <div className="image-placeholder">תמונה 4</div>
+                <div className="card-image-wrapper">
+                  <img src={img4} alt="סיוע לימודי" className="card-img" />
+                </div>
                 <div className="card-front-title">סיוע לימודי</div>
               </div>
               <div className="flip-card-back">
@@ -142,7 +182,9 @@ export const Home: React.FC = () => {
           <div className="flip-card">
             <div className="flip-card-inner">
               <div className="flip-card-front">
-                <div className="image-placeholder">תמונה 5</div>
+                <div className="card-image-wrapper">
+                  <img src={img5} alt="סדנאות והעצמה" className="card-img" />
+                </div>
                 <div className="card-front-title">סדנאות והעצמה</div>
               </div>
               <div className="flip-card-back">
@@ -157,7 +199,9 @@ export const Home: React.FC = () => {
           <div className="flip-card">
             <div className="flip-card-inner">
               <div className="flip-card-front">
-                <div className="image-placeholder">תמונה 6</div>
+                <div className="card-image-wrapper">
+                  <img src={img6} alt="ערכות חג ומתנות" className="card-img" />
+                </div>
                 <div className="card-front-title">ערכות חג ומתנות</div>
               </div>
               <div className="flip-card-back">
@@ -170,19 +214,22 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* section גלריה */}
+      {/* section גלריה - העמותה בפעילות */}
       <section id="gallery" className="gallery-section">
         <h2 className="gallery-title">העמותה בפעילות</h2>
         <div className="gallery-grid">
-          <div className="gallery-item"><div className="gallery-image-placeholder">תמונה 1</div></div>
-          <div className="gallery-item"><div className="gallery-image-placeholder">תמונה 2</div></div>
-          <div className="gallery-item"><div className="gallery-image-placeholder">תמונה 3</div></div>
-          <div className="gallery-item"><div className="gallery-image-placeholder">תמונה 4</div></div>
-          <div className="gallery-item"><div className="gallery-image-placeholder">תמונה 5</div></div>
-          <div className="gallery-item"><div className="gallery-image-placeholder">תמונה 6</div></div>
-          <div className="gallery-item"><div className="gallery-image-placeholder">תמונה 7</div></div>
-          <div className="gallery-item"><div className="gallery-image-placeholder">תמונה 8</div></div>
-          <div className="gallery-item"><div className="gallery-image-placeholder">תמונה 9</div></div>
+          {galleryImages.map((image, index) => (
+            <div
+              key={image.id}
+              className="gallery-item"
+              style={{ '--i': index } as React.CSSProperties}
+            >
+              <img src={image.src} alt={image.alt} className="gallery-image" />
+              <div className="gallery-overlay">
+                <span>{image.alt}</span>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -202,7 +249,7 @@ export const Home: React.FC = () => {
             <p className="quote-text">
               הימי כיף והמתנות שקיבלנו בחגים גרמו לי להרגיש שדואגים לנו ושמחים איתנו. זה נותן לי המון כוח וחיוך.
             </p>
-            <div className="quote-author">- רבקי, בת 10</div>
+            <div className="quote-author">- ישראל, בן 10</div>
           </div>
           <div className="quote-card">
             <span className="quote-mark">“</span>
@@ -261,7 +308,7 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* סעיף צור קשר גלוי ופתוח בתחתית הדף */}
+      {/* סעיף צור קשר בתחתית העמוד */}
       <section id="contact" className="contact-section">
         <div className="contact-card">
           <h2 className="contact-title">לכל שאלה מוזמנים ליצור איתנו קשר</h2>
@@ -360,7 +407,7 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* חלון קופץ (Modal) - נפתח בעת לחיצה ב-Navbar */}
+      {/* Modal - נפתח בלחיצה ב-Navbar */}
       {isContactOpen && (
         <div className="modal-overlay" onClick={handleCloseContact}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
@@ -370,14 +417,8 @@ export const Home: React.FC = () => {
 
             <h2 className="contact-title">לכל שאלה מוזמנים ליצור איתנו קשר</h2>
             <p className="contact-subtitle">
-              אנחנו כאן לכל פנייה, שרבוט או מחשבה. נשמח לחזור אליכם בהקדם!
+              אנחנו כאן לכל פנייה, שרבוט או מחשבה.
             </p>
-
-            {modalForm.formState.isSubmitSuccessful && (
-              <div className="success-message">
-                הודעתך נשלחה בהצלחה! נחזור אליך בהקדם.
-              </div>
-            )}
 
             <form onSubmit={modalForm.handleSubmit(onSubmitModal)} className="contact-form" noValidate>
               <div className="form-group">
@@ -429,7 +470,7 @@ export const Home: React.FC = () => {
                 <input
                   id="modal-phone"
                   type="tel"
-                  placeholder="טלפון"
+                  placeholder="מספר טלפון"
                   {...modalForm.register('phone', {
                     required: 'שדה חובה',
                     pattern: {
