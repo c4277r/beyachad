@@ -3,7 +3,7 @@ import { useForm, type SubmitHandler } from 'react-hook-form';
 import Navbar from '../components/Navbar';
 import logoImg from '../images/logo.png';
 
-// יבוא 12 התמונות מתיקיית images
+// יבוא התמונות לגלריה בלבד
 import img0 from '../images/activity.png';
 import img1 from '../images/activity1.png';
 import img2 from '../images/activity2.png';
@@ -115,7 +115,7 @@ export const Home: React.FC = () => {
             <div className="flip-card-inner">
               <div className="flip-card-front">
                 <div className="card-image-wrapper">
-                  <img src={img1} alt="תמיכה חומרית" className="card-img" />
+                  {/* מקום לתמונה בעתיד */}
                 </div>
                 <div className="card-front-title">תמיכה חומרית וציוד</div>
               </div>
@@ -132,7 +132,7 @@ export const Home: React.FC = () => {
             <div className="flip-card-inner">
               <div className="flip-card-front">
                 <div className="card-image-wrapper">
-                  <img src={img2} alt="חונכות וזמן איכות" className="card-img" />
+                  {/* מקום לתמונה בעתיד */}
                 </div>
                 <div className="card-front-title">חונכות וזמן איכות</div>
               </div>
@@ -149,7 +149,7 @@ export const Home: React.FC = () => {
             <div className="flip-card-inner">
               <div className="flip-card-front">
                 <div className="card-image-wrapper">
-                  <img src={img3} alt="פעילויות וימי כיף" className="card-img" />
+                  {/* מקום לתמונה בעתיד */}
                 </div>
                 <div className="card-front-title">פעילויות וימי כיף</div>
               </div>
@@ -166,7 +166,7 @@ export const Home: React.FC = () => {
             <div className="flip-card-inner">
               <div className="flip-card-front">
                 <div className="card-image-wrapper">
-                  <img src={img4} alt="סיוע לימודי" className="card-img" />
+                  {/* מקום לתמונה בעתיד */}
                 </div>
                 <div className="card-front-title">סיוע לימודי</div>
               </div>
@@ -183,7 +183,7 @@ export const Home: React.FC = () => {
             <div className="flip-card-inner">
               <div className="flip-card-front">
                 <div className="card-image-wrapper">
-                  <img src={img5} alt="סדנאות והעצמה" className="card-img" />
+                  {/* מקום לתמונה בעתיד */}
                 </div>
                 <div className="card-front-title">סדנאות והעצמה</div>
               </div>
@@ -200,7 +200,7 @@ export const Home: React.FC = () => {
             <div className="flip-card-inner">
               <div className="flip-card-front">
                 <div className="card-image-wrapper">
-                  <img src={img6} alt="ערכות חג ומתנות" className="card-img" />
+                  {/* מקום לתמונה בעתיד */}
                 </div>
                 <div className="card-front-title">ערכות חג ומתנות</div>
               </div>
