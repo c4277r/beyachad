@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import Navbar from '../components/Navbar';
 import logoImg from '../images/logo.png';
@@ -36,15 +36,44 @@ export const Home: React.FC = () => {
   // מצב לפתיחה וסגירה של חלון ה-Modal דרך ה-Navbar
   const [isContactOpen, setIsContactOpen] = useState(false);
 
+  // מצב המציין אם הגלריה נכנסה למסך לצורך האנימציה
+  const [isGalleryVisible, setIsGalleryVisible] = useState(false);
+  const galleryRef = useRef<HTMLElement | null>(null);
+
   // useForm עבור טופס ה-Modal
   const modalForm = useForm<IContactInput>();
 
   // useForm עבור הטופס הקבוע בתחתית העמוד
   const bottomForm = useForm<IContactInput>();
 
+  // מנגנון זיהוי גלילה לגלריה (Intersection Observer)
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsGalleryVisible(true);
+          if (galleryRef.current) {
+            observer.unobserve(galleryRef.current);
+          }
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    if (galleryRef.current) {
+      observer.observe(galleryRef.current);
+    }
+
+    return () => {
+      if (galleryRef.current) {
+        observer.unobserve(galleryRef.current);
+      }
+    };
+  }, []);
+
   // מערך 12 התמונות לגלריה
   const galleryImages = [
-    { id: 0, src: img0, alt: 'עמותה בפעילות ' },
+    { id: 0, src: img0, alt: 'עמותה בפעילות' },
     { id: 1, src: img1, alt: 'עמותה בפעילות 1' },
     { id: 2, src: img2, alt: 'עמותה בפעילות 2' },
     { id: 3, src: img3, alt: 'עמותה בפעילות 3' },
@@ -89,11 +118,20 @@ export const Home: React.FC = () => {
           <img src={logoImg} alt="Logo" className="home-logo" />
         </div>
 
-        <div className="home-subtitle animate-text">
-          <span>ה</span><span>ב</span><span>י</span><span>ת</span><span>&nbsp;</span>
-          <span>ה</span><span>ש</span><span>ל</span><span>ם</span><span>&nbsp;</span>
-          <span>ש</span><span>ל</span><span>&nbsp;</span>
-          <span>ה</span><span>י</span><span>ל</span><span>ד</span><span>י</span><span>ם</span><span>.</span>
+        {/* טקסט קעור מתחת ללוגו באמצעות SVG */}
+        <div className="curved-text-container">
+          <svg viewBox="0 0 500 150" className="curved-svg">
+            <path
+              id="curve"
+              fill="transparent"
+              d="M 50 20 Q 250 200 450 20"
+            />
+            <text className="curved-text-content">
+              <textPath href="#curve" startOffset="50%" textAnchor="middle">
+                הבית השלם של הילדים.
+              </textPath>
+            </text>
+          </svg>
         </div>
       </main>
 
@@ -220,7 +258,11 @@ export const Home: React.FC = () => {
       </section>
 
       {/* section גלריה - העמותה בפעילות */}
-      <section id="gallery" className="gallery-section">
+      <section
+        id="gallery"
+        ref={galleryRef}
+        className={`gallery-section ${isGalleryVisible ? 'animate' : ''}`}
+      >
         <h2 className="gallery-title">העמותה בפעילות</h2>
         <div className="gallery-grid">
           {galleryImages.map((image, index) => (
@@ -240,7 +282,7 @@ export const Home: React.FC = () => {
 
       {/* section מילים מהלב */}
       <section id="words-of-kids" className="words-section">
-        <h2 className="words-title"> מילים מהלב - מה שילדים מספרים:</h2>
+        <h2 className="words-title">מילים מהלב - מה שילדים מספרים:</h2>
         <div className="quotes-grid">
           <div className="quote-card">
             <span className="quote-mark">“</span>
