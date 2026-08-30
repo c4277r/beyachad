@@ -3,7 +3,12 @@ import { useForm, type SubmitHandler } from 'react-hook-form';
 import Navbar from '../components/Navbar';
 import logoImg from '../images/logo.png';
 
-// יבוא התמונות לגלריה בלבד
+// יבוא התמונות החדשות לכרטיסי העשייה
+import educationalImg from '../images/Educational assistance.png';
+import mentoringImg from '../images/Mentoring.png';
+import workshopsImg from '../images/Workshops.png';
+
+// יבוא התמונות לגלריה
 import img0 from '../images/activity.png';
 import img1 from '../images/activity1.png';
 import img2 from '../images/activity2.png';
@@ -127,12 +132,12 @@ export const Home: React.FC = () => {
             </div>
           </div>
 
-          {/* כרטיס 2 */}
+          {/* כרטיס 2 - חונכות וזמן איכות */}
           <div className="flip-card">
             <div className="flip-card-inner">
               <div className="flip-card-front">
                 <div className="card-image-wrapper">
-                  {/* מקום לתמונה בעתיד */}
+                  <img src={mentoringImg} alt="חונכות וזמן איכות" className="card-image" />
                 </div>
                 <div className="card-front-title">חונכות וזמן איכות</div>
               </div>
@@ -161,12 +166,12 @@ export const Home: React.FC = () => {
             </div>
           </div>
 
-          {/* כרטיס 4 */}
+          {/* כרטיס 4 - סיוע לימודי */}
           <div className="flip-card">
             <div className="flip-card-inner">
               <div className="flip-card-front">
                 <div className="card-image-wrapper">
-                  {/* מקום לתמונה בעתיד */}
+                  <img src={educationalImg} alt="סיוע לימודי" className="card-image" />
                 </div>
                 <div className="card-front-title">סיוע לימודי</div>
               </div>
@@ -178,12 +183,12 @@ export const Home: React.FC = () => {
             </div>
           </div>
 
-          {/* כרטיס 5 */}
+          {/* כרטיס 5 - סדנאות והעצמה */}
           <div className="flip-card">
             <div className="flip-card-inner">
               <div className="flip-card-front">
                 <div className="card-image-wrapper">
-                  {/* מקום לתמונה בעתיד */}
+                  <img src={workshopsImg} alt="סדנאות והעצמה" className="card-image" />
                 </div>
                 <div className="card-front-title">סדנאות והעצמה</div>
               </div>
