@@ -32,7 +32,11 @@ interface IContactInput {
   message: string;
 }
 
-export const Home: React.FC = () => {
+interface HomePageProps {
+  onNavigateToDonate?: () => void;
+}
+
+export const Home: React.FC<HomePageProps> = ({ onNavigateToDonate }) => {
   // מצב לפתיחה וסגירה של חלון ה-Modal דרך ה-Navbar
   const [isContactOpen, setIsContactOpen] = useState(false);
 
@@ -105,6 +109,12 @@ export const Home: React.FC = () => {
   const handleCloseContact = () => {
     setIsContactOpen(false);
     modalForm.reset();
+  };
+
+  const handleNavigateToDonate = () => {
+    if (onNavigateToDonate) {
+      onNavigateToDonate();
+    }
   };
 
   return (
@@ -352,6 +362,19 @@ export const Home: React.FC = () => {
               </p>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* section תרומה */}
+      <section id="donate" className="donate-section">
+        <div className="donate-card">
+          <h2 className="donate-section-title">שותפים לשינוי</h2>
+          <p className="donate-section-subtitle">
+            בזכות התרומה שלכם, אנחנו יכולים להמשיך להעניק חום, בית, שמחה ותמיכה מלאה לילדים.
+          </p>
+          <button className="donate-credit-btn" onClick={handleNavigateToDonate}>
+            לתרומה בכרטיס אשראי
+          </button>
         </div>
       </section>
 
