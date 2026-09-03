@@ -3,9 +3,10 @@ import './Navbar.css';
 
 interface NavbarProps {
   onOpenContact?: () => void;
+  onNavigateToDonate?: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenContact, onNavigateToDonate }) => {
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
@@ -14,9 +15,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
   };
 
   const handleContactClick = () => {
-    // הפונקציה מפעילה רק את פתיחת המודאל ללא גלילת הדף
     if (onOpenContact) {
       onOpenContact();
+    }
+  };
+
+  const handleDonateClick = () => {
+    if (onNavigateToDonate) {
+      onNavigateToDonate();
     }
   };
 
@@ -69,7 +75,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
       <div className="navbar-donate">
         <button 
           className="nav-button donate-button" 
-          onClick={() => scrollToSection('donate')}
+          onClick={handleDonateClick}
         >
           תרום
         </button>

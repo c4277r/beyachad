@@ -1,9 +1,40 @@
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.home-container {
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  direction: rtl;
+  background-color: var(--bg-pearl-dark);
+}
+
+
+
+
 :root {
   --logo-text-color: #43124e;
   --logo-bg-color: #e6dcbe;
   --logo-bg-hover: #f4efe4;
-  --bg-pearl-dark: #f2ede4; /* גוון פנינה כהה ומעודן */
-  --gold-accent: #d4af37;   /* גוון זהב יוקרתי */
+  --bg-pearl-dark: #f2ede4;
+  /* גוון פנינה כהה ומעודן */
+  --gold-accent: #d4af37;
+  /* גוון זהב יוקרתי */
 }
 
 html {
@@ -22,9 +53,13 @@ html {
    Hero Section - מורכז
    ========================================= */
 .home-hero {
+  position: relative;
+  /* מעניק היררכיית מיקום לאלמנטים המוצבים בתוכו */
   display: flex;
-  flex-direction: column; /* סידור אנכי: לוגו למעלה, טקסט למטה */
-  align-items: center;    /* מרכוז באופק */
+  flex-direction: column;
+  /* סידור אנכי: לוגו למעלה, טקסט למטה */
+  align-items: center;
+  /* מרכוז באופק */
   justify-content: center;
   padding: 50px 20px;
   gap: 20px;
@@ -33,6 +68,9 @@ html {
 }
 
 .home-logo-container {
+  position: relative;
+  z-index: 10;
+  /* מבטיח שהלוגו מופיע מעל העיטורים */
   margin-bottom: 0;
   display: flex;
   justify-content: center;
@@ -40,9 +78,17 @@ html {
 }
 
 @keyframes logoPulse {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.05); }
-  100% { transform: scale(1); }
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+
+  100% {
+    transform: scale(1);
+  }
 }
 
 .home-logo {
@@ -51,6 +97,31 @@ html {
   object-fit: contain;
   animation: logoPulse 4s ease-in-out infinite;
   transform-origin: center center;
+}
+
+/* =========================================
+   עיטורי זהב ב-Hero (Gold Decorations)
+   ========================================= */
+.gold-decorations-wrapper {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  transform: translateY(calc(-50% - 1.5cm)); /* מעלה עוד כחצי סנטימטר למעלה */
+  overflow: hidden;
+  line-height: 0;
+  pointer-events: none;
+  /* מונע מהאיור לחסום לחיצות על כפתורים */
+  z-index: 1;
+  /* מציב את העיטורים מתחת ללוגו */
+}
+
+.gold-decor-svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 300px;
 }
 
 /* =========================================
@@ -65,8 +136,10 @@ html {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  margin-top: -38px; /* מורם כס"מ למעלה */
+  margin-top: -38px;
+  /* מורם כס"מ למעלה */
   position: relative;
+  z-index: 10;
   height: 90px;
 }
 
@@ -75,6 +148,7 @@ html {
     opacity: 0;
     transform: translateY(-10px);
   }
+
   to {
     opacity: 1;
   }
@@ -85,29 +159,86 @@ html {
   display: inline-block;
   opacity: 0;
   animation: letterIn 0.3s ease-out forwards;
-  transform-origin: center 180px; /* מוקד הסיבוב ליצירת הקשת הקעורה */
+  transform-origin: center 180px;
+  /* מוקד הסיבוב ליצירת הקשת הקעורה */
   transform: rotate(var(--angle, 0deg));
 }
 
-.animate-text span:nth-child(1) { animation-delay: 0.05s; }
-.animate-text span:nth-child(2) { animation-delay: 0.10s; }
-.animate-text span:nth-child(3) { animation-delay: 0.15s; }
-.animate-text span:nth-child(4) { animation-delay: 0.20s; }
-.animate-text span:nth-child(5) { animation-delay: 0.25s; }
-.animate-text span:nth-child(6) { animation-delay: 0.30s; }
-.animate-text span:nth-child(7) { animation-delay: 0.35s; }
-.animate-text span:nth-child(8) { animation-delay: 0.40s; }
-.animate-text span:nth-child(9) { animation-delay: 0.45s; }
-.animate-text span:nth-child(10) { animation-delay: 0.50s; }
-.animate-text span:nth-child(11) { animation-delay: 0.55s; }
-.animate-text span:nth-child(12) { animation-delay: 0.60s; }
-.animate-text span:nth-child(13) { animation-delay: 0.65s; }
-.animate-text span:nth-child(14) { animation-delay: 0.70s; }
-.animate-text span:nth-child(15) { animation-delay: 0.75s; }
-.animate-text span:nth-child(16) { animation-delay: 0.80s; }
-.animate-text span:nth-child(17) { animation-delay: 0.85s; }
-.animate-text span:nth-child(18) { animation-delay: 0.90s; }
-.animate-text span:nth-child(19) { animation-delay: 0.95s; }
+.animate-text span:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.animate-text span:nth-child(2) {
+  animation-delay: 0.10s;
+}
+
+.animate-text span:nth-child(3) {
+  animation-delay: 0.15s;
+}
+
+.animate-text span:nth-child(4) {
+  animation-delay: 0.20s;
+}
+
+.animate-text span:nth-child(5) {
+  animation-delay: 0.25s;
+}
+
+.animate-text span:nth-child(6) {
+  animation-delay: 0.30s;
+}
+
+.animate-text span:nth-child(7) {
+  animation-delay: 0.35s;
+}
+
+.animate-text span:nth-child(8) {
+  animation-delay: 0.40s;
+}
+
+.animate-text span:nth-child(9) {
+  animation-delay: 0.45s;
+}
+
+.animate-text span:nth-child(10) {
+  animation-delay: 0.50s;
+}
+
+.animate-text span:nth-child(11) {
+  animation-delay: 0.55s;
+}
+
+.animate-text span:nth-child(12) {
+  animation-delay: 0.60s;
+}
+
+.animate-text span:nth-child(13) {
+  animation-delay: 0.65s;
+}
+
+.animate-text span:nth-child(14) {
+  animation-delay: 0.70s;
+}
+
+.animate-text span:nth-child(15) {
+  animation-delay: 0.75s;
+}
+
+.animate-text span:nth-child(16) {
+  animation-delay: 0.80s;
+}
+
+.animate-text span:nth-child(17) {
+  animation-delay: 0.85s;
+}
+
+.animate-text span:nth-child(18) {
+  animation-delay: 0.90s;
+}
+
+.animate-text span:nth-child(19) {
+  animation-delay: 0.95s;
+}
 
 /* =========================================
    עיצוב אחיד לכל כותרות המשנה
@@ -117,7 +248,8 @@ html {
 .work-title,
 .gallery-title,
 .words-title,
-.faq-main-title {
+.faq-main-title,
+.donate-section-title {
   font-size: 42px !important;
   color: var(--logo-text-color) !important;
   font-weight: 700 !important;
@@ -132,11 +264,18 @@ html {
   box-shadow: 0 4px 15px rgba(212, 175, 55, 0.15);
 }
 
-.about-title::before, .about-title::after,
-.work-title::before, .work-title::after,
-.gallery-title::before, .gallery-title::after,
-.words-title::before, .words-title::after,
-.faq-main-title::before, .faq-main-title::after {
+.about-title::before,
+.about-title::after,
+.work-title::before,
+.work-title::after,
+.gallery-title::before,
+.gallery-title::after,
+.words-title::before,
+.words-title::after,
+.faq-main-title::before,
+.faq-main-title::after,
+.donate-section-title::before,
+.donate-section-title::after {
   content: '◆  ✦  ◆';
   display: block;
   font-size: 14px;
@@ -150,7 +289,8 @@ html {
 .work-title::before,
 .gallery-title::before,
 .words-title::before,
-.faq-main-title::before {
+.faq-main-title::before,
+.donate-section-title::before {
   margin-bottom: 8px;
 }
 
@@ -158,7 +298,8 @@ html {
 .work-title::after,
 .gallery-title::after,
 .words-title::after,
-.faq-main-title::after {
+.faq-main-title::after,
+.donate-section-title::after {
   margin-top: 8px;
 }
 
@@ -321,13 +462,13 @@ html {
   height: 240px;
   cursor: pointer;
   border: 1px solid rgba(212, 175, 55, 0.4);
-  
+
   opacity: 0;
   transform: translateY(-120px) scale(0.9);
-  
-  transition: opacity 0.9s cubic-bezier(0.34, 1.56, 0.64, 1), 
-              transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1),
-              box-shadow 0.4s ease;
+
+  transition: opacity 0.9s cubic-bezier(0.34, 1.56, 0.64, 1),
+    transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.4s ease;
 }
 
 .gallery-section.animate .gallery-item {
@@ -392,7 +533,9 @@ html {
 }
 
 @keyframes spinLoader {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* =========================================
@@ -461,6 +604,7 @@ html {
   .quotes-grid {
     flex-wrap: wrap;
   }
+
   .quote-card {
     width: 100%;
     max-width: 320px;
@@ -656,6 +800,244 @@ html {
   }
 }
 
+/* =========================================
+   תרומה (Donate Section בסוף הדף)
+   ========================================= */
+.donate-section {
+  padding: 70px 20px;
+  background-color: var(--bg-pearl-dark, #fdfbf7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  scroll-margin-top: 80px;
+  text-align: center;
+  direction: rtl;
+}
+
+/* כרטיס התרומה המרכזי */
+.donate-section .donate-card-box {
+  background-color: #ffffff;
+  padding: 40px 35px;
+  border-radius: 20px;
+  border: 1.5px solid var(--gold-accent);
+  box-shadow: 0 10px 30px rgba(67, 18, 78, 0.12);
+  max-width: 520px;
+  width: 100%;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.donate-section .donate-title {
+  font-size: 32px;
+  color: var(--logo-text-color);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 8px;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.donate-section .donate-subtitle {
+  text-align: center;
+  color: #555555;
+  font-size: 16px;
+  margin-bottom: 30px;
+  font-family: serif;
+}
+
+.donate-section .amount-selection-form h3 {
+  font-size: 18px;
+  color: var(--logo-text-color);
+  margin-bottom: 15px;
+  text-align: center;
+  font-weight: 700;
+}
+
+/* גריד סכומי תרומה */
+.donate-section .predefined-amounts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.donate-section .amount-btn {
+  padding: 14px 10px;
+  border: 1.5px solid rgba(212, 175, 55, 0.5);
+  border-radius: 12px;
+  background-color: rgba(230, 220, 190, 0.2);
+  color: var(--logo-text-color);
+  font-size: 18px;
+  font-weight: bold;
+  font-family: serif;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.donate-section .amount-btn:hover {
+  border-color: var(--gold-accent);
+  background-color: var(--logo-bg-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(67, 18, 78, 0.08);
+}
+
+.donate-section .amount-btn.selected {
+  border-color: var(--gold-accent);
+  background-color: var(--logo-text-color);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(67, 18, 78, 0.2);
+}
+
+/* שדה סכום חופשי */
+.donate-section .custom-amount-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 25px;
+  text-align: right;
+}
+
+.donate-section .custom-amount-wrapper label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--logo-text-color);
+}
+
+.donate-section .custom-amount-wrapper input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #e2d4ea;
+  border-radius: 10px;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.donate-section .custom-amount-wrapper input:focus {
+  border-color: var(--gold-accent);
+}
+
+/* כפתורי פעולה */
+.donate-section .confirm-amount-btn,
+.donate-section .submit-payment-btn {
+  width: 100%;
+  padding: 14px;
+  background-color: var(--logo-text-color);
+  color: #ffffff;
+  border: 1.5px solid var(--gold-accent);
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+  margin-top: 10px;
+}
+
+.donate-section .confirm-amount-btn:hover,
+.donate-section .submit-payment-btn:hover {
+  background-color: #5a1a68;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(67, 18, 78, 0.2);
+}
+
+.donate-section .confirm-amount-btn:disabled {
+  background-color: #cccccc;
+  border-color: #bbbbbb;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* סיכום סכום שנבחר */
+.donate-section .selected-amount-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: rgba(230, 220, 190, 0.3);
+  border: 1px solid var(--gold-accent);
+  padding: 12px 18px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  color: var(--logo-text-color);
+  font-size: 16px;
+}
+
+.donate-section .selected-amount-summary strong {
+  font-size: 20px;
+  font-family: serif;
+}
+
+.donate-section .change-amount-btn {
+  background: none;
+  border: none;
+  color: #c0392b;
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.donate-section .change-amount-btn:hover {
+  color: #e74c3c;
+}
+
+/* טופס אשראי */
+.donate-section .credit-card-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+  text-align: right;
+}
+
+.donate-section .credit-card-form label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--logo-text-color);
+}
+
+.donate-section .credit-card-form input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #e2d4ea;
+  border-radius: 10px;
+  font-size: 15px;
+  outline: none;
+  font-family: inherit;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.donate-section .credit-card-form input:focus {
+  border-color: var(--gold-accent);
+}
+
+.donate-section .form-row-two {
+  display: flex;
+  gap: 12px;
+}
+
+.donate-section .form-row-two .form-group {
+  flex: 1;
+}
+
+@media (max-width: 480px) {
+  .donate-section .predefined-amounts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .donate-section .form-row-two {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .donate-section .donate-card-box {
+    padding: 30px 20px;
+  }
+}
+
 /* Modal */
 .modal-overlay {
   position: fixed;
@@ -705,7 +1087,8 @@ html {
 .curved-text-container {
   width: 100%;
   max-width: 650px;
-  margin: -38px auto 0 auto; /* מרג'ין שלילי למעלה המעלה את האלמנט כ-1 ס"מ */
+  margin: -38px auto 0 auto;
+  /* מרג'ין שלילי למעלה המעלה את האלמנט כ-1 ס"מ */
   display: flex;
   justify-content: center;
   align-items: center;
@@ -724,4 +1107,167 @@ html {
   font-weight: 700;
   fill: var(--logo-text-color);
   font-family: 'Gveret Levin', cursive, serif;
+}
+
+/* =========================================
+   סגנון כרטיסי התרומה מותאם לצבעי האתר
+   ========================================= */
+
+.donate-container-box {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.donate-section-title {
+  font-size: 32px;
+  color: var(--logo-text-color, #43124e);
+  font-family: 'Times New Roman', Times, serif;
+  margin-bottom: 10px;
+}
+
+.donate-section-subtitle {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 40px;
+}
+
+/* סידור הגריד: שורה עליונה ושורה תחתונה */
+.donate-cards-grid-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.donate-row {
+  display: grid;
+  gap: 25px;
+  justify-content: center;
+}
+
+.donate-row.top-row {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.donate-row.bottom-row {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 780px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* הכרטיס הבודד */
+.donate-card-box {
+  background-color: #ffffff;
+  border: 1.5px solid var(--gold-accent, #d4af37);
+  border-radius: 18px;
+  padding: 30px 20px 25px 20px;
+  box-shadow: 0 6px 20px rgba(67, 18, 78, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  min-height: 230px;
+  box-sizing: border-box;
+}
+
+.donate-card-box:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(67, 18, 78, 0.15);
+  border-color: var(--gold-accent, #d4af37);
+}
+
+/* אייקון SVG מותאם */
+.donate-card-icon-svg {
+  width: 50px;
+  height: 50px;
+  margin-bottom: 12px;
+  color: var(--logo-text-color, #43124e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.donate-card-icon-svg svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+/* כותרות וטקסט הכרטיס */
+.donate-card-title-text {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--logo-text-color, #43124e);
+  font-family: 'Times New Roman', Times, serif;
+  margin: 0 0 10px 0;
+}
+
+.donate-card-text-details {
+  font-size: 14px;
+  color: #444;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+.donate-card-text-details strong {
+  color: var(--logo-text-color, #43124e);
+}
+
+/* כפתור הפעולה בכל כרטיס */
+.donate-card-action-btn {
+  width: 100%;
+  max-width: 220px;
+  padding: 10px 18px;
+  background-color: var(--logo-text-color, #43124e);
+  color: #ffffff;
+  border: 1.5px solid var(--gold-accent, #d4af37);
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  font-family: serif;
+  cursor: pointer;
+  margin-top: auto;
+  transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.donate-card-action-btn:hover {
+  background-color: #5a1a68;
+  box-shadow: 0 4px 12px rgba(67, 18, 78, 0.2);
+}
+
+/* כרטיס מודגש */
+.donate-card-box.featured {
+  background-color: rgba(212, 175, 55, 0.08);
+  border: 2px solid var(--gold-accent, #d4af37);
+}
+
+.donate-card-box.featured .donate-card-action-btn {
+  background-color: var(--gold-accent, #d4af37);
+  color: var(--logo-text-color, #43124e);
+  border-color: var(--logo-text-color, #43124e);
+}
+
+.donate-card-box.featured .donate-card-action-btn:hover {
+  background-color: #c29d2b;
+  color: #ffffff;
+}
+
+/* רספונסיביות לניידים וטאבלטים */
+@media (max-width: 900px) {
+
+  .donate-row.top-row,
+  .donate-row.bottom-row {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .donate-row.top-row,
+  .donate-row.bottom-row {
+    grid-template-columns: 1fr;
+  }
 }

@@ -3,7 +3,7 @@ import { useForm, type SubmitHandler } from 'react-hook-form';
 import Navbar from '../components/Navbar';
 import logoImg from '../images/logo.png';
 
-// יבוא התמונות החדשות לכרטיסי העשייה
+// יבוא התמונות לכרטיסי העשייה
 import educationalImg from '../images/Educational assistance.png';
 import mentoringImg from '../images/Mentoring.png';
 import workshopsImg from '../images/Workshops.png';
@@ -36,21 +36,109 @@ interface HomePageProps {
   onNavigateToDonate?: () => void;
 }
 
-export const Home: React.FC<HomePageProps> = ({ onNavigateToDonate }) => {
-  // מצב לפתיחה וסגירה של חלון ה-Modal דרך ה-Navbar
-  const [isContactOpen, setIsContactOpen] = useState(false);
+type DonateModalType = 'bank' | 'horatKava' | 'phone' | null;
 
-  // מצב המציין אם הגלריה נכנסה למסך לצורך האנימציה
+// רכיב פנימי שמשומש מחדש בטופס (למניעת כפילות קוד)
+interface ContactFormProps {
+  idPrefix: string;
+  onSubmit: SubmitHandler<IContactInput>;
+}
+
+const ContactForm: React.FC<ContactFormProps> = ({ idPrefix, onSubmit }) => {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitSuccessful },
+  } = useForm<IContactInput>();
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)} className="contact-form" noValidate>
+      {isSubmitSuccessful && (
+        <div className="success-message">
+          הודעתך נשלחה בהצלחה! נחזור אליך בהקדם.
+        </div>
+      )}
+
+      <div className="form-group">
+        <input
+          id={`${idPrefix}-firstName`}
+          type="text"
+          placeholder="שם פרטי"
+          {...register('firstName', { required: 'שדה חובה' })}
+          className={errors.firstName ? 'input-error' : ''}
+        />
+        {errors.firstName && <span className="error-msg">{errors.firstName.message}</span>}
+      </div>
+
+      <div className="form-group">
+        <input
+          id={`${idPrefix}-lastName`}
+          type="text"
+          placeholder="שם משפחה"
+          {...register('lastName', { required: 'שדה חובה' })}
+          className={errors.lastName ? 'input-error' : ''}
+        />
+        {errors.lastName && <span className="error-msg">{errors.lastName.message}</span>}
+      </div>
+
+      <div className="form-group">
+        <input
+          id={`${idPrefix}-email`}
+          type="email"
+          placeholder="אימייל"
+          {...register('email', {
+            required: 'שדה חובה',
+            pattern: {
+              value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+              message: 'כתובת אימייל לא תקינה',
+            },
+          })}
+          className={errors.email ? 'input-error' : ''}
+        />
+        {errors.email && <span className="error-msg">{errors.email.message}</span>}
+      </div>
+
+      <div className="form-group">
+        <input
+          id={`${idPrefix}-phone`}
+          type="tel"
+          placeholder="מספר טלפון"
+          {...register('phone', {
+            required: 'שדה חובה',
+            pattern: {
+              value: /^0\d{8,9}$/,
+              message: 'מספר טלפון לא תקין',
+            },
+          })}
+          className={errors.phone ? 'input-error' : ''}
+        />
+        {errors.phone && <span className="error-msg">{errors.phone.message}</span>}
+      </div>
+
+      <div className="form-group">
+        <textarea
+          id={`${idPrefix}-message`}
+          rows={4}
+          placeholder="כתוב את הודעתך כאן..."
+          {...register('message', { required: 'שדה חובה' })}
+          className={errors.message ? 'input-error' : ''}
+        />
+        {errors.message && <span className="error-msg">{errors.message.message}</span>}
+      </div>
+
+      <button type="submit" className="contact-submit-btn">
+        שלח הודעה
+      </button>
+    </form>
+  );
+};
+
+export const Home: React.FC<HomePageProps> = ({ onNavigateToDonate }) => {
+  const [isContactOpen, setIsContactOpen] = useState(false);
+  const [activeDonateModal, setActiveDonateModal] = useState<DonateModalType>(null);
   const [isGalleryVisible, setIsGalleryVisible] = useState(false);
   const galleryRef = useRef<HTMLElement | null>(null);
 
-  // useForm עבור טופס ה-Modal
-  const modalForm = useForm<IContactInput>();
-
-  // useForm עבור הטופס הקבוע בתחתית העמוד
-  const bottomForm = useForm<IContactInput>();
-
-  // מנגנון זיהוי גלילה לגלריה (Intersection Observer)
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -75,7 +163,6 @@ export const Home: React.FC<HomePageProps> = ({ onNavigateToDonate }) => {
     };
   }, []);
 
-  // מערך 12 התמונות לגלריה
   const galleryImages = [
     { id: 0, src: img0, alt: 'עמותה בפעילות' },
     { id: 1, src: img1, alt: 'עמותה בפעילות 1' },
@@ -93,13 +180,11 @@ export const Home: React.FC<HomePageProps> = ({ onNavigateToDonate }) => {
 
   const onSubmitModal: SubmitHandler<IContactInput> = (data) => {
     console.log('נתוני טופס Modal שנשלחו:', data);
-    modalForm.reset();
     setIsContactOpen(false);
   };
 
   const onSubmitBottom: SubmitHandler<IContactInput> = (data) => {
     console.log('נתוני טופס תחתית העמוד שנשלחו:', data);
-    bottomForm.reset();
   };
 
   const handleOpenContact = () => {
@@ -108,7 +193,6 @@ export const Home: React.FC<HomePageProps> = ({ onNavigateToDonate }) => {
 
   const handleCloseContact = () => {
     setIsContactOpen(false);
-    modalForm.reset();
   };
 
   const handleNavigateToDonate = () => {
@@ -119,23 +203,61 @@ export const Home: React.FC<HomePageProps> = ({ onNavigateToDonate }) => {
 
   return (
     <div className="home-container">
-      {/* מעבירים ל-Navbar את פונקציית הפתיחה */}
-      <Navbar onOpenContact={handleOpenContact} />
+      <Navbar onOpenContact={handleOpenContact} onNavigateToDonate={handleNavigateToDonate} />
 
       {/* Hero Section */}
       <main className="home-hero">
+        {/* אלמנט SVG של עיטורי זהב זורמים ועשירים לרוחב העמוד */}
+        <div className="gold-decorations-wrapper">
+          <svg
+            viewBox="0 0 1200 300"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className="gold-decor-svg"
+          >
+            <defs>
+              <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#F6D365" />
+                <stop offset="30%" stopColor="#FDA085" />
+                <stop offset="50%" stopColor="#D4AF37" />
+                <stop offset="70%" stopColor="#F3A152" />
+                <stop offset="100%" stopColor="#E6C875" />
+              </linearGradient>
+            </defs>
+            {/* קווי סלסול ועיקולים מרכזיים בסגנון התמונה */}
+            <path
+              d="M -50 180 Q 150 290 300 150 T 600 120 T 900 220 T 1250 100"
+              stroke="url(#goldGradient)"
+              strokeWidth="5"
+              fill="none"
+              strokeLinecap="round"
+            />
+            <path
+              d="M -20 120 C 120 20 220 250 350 180 C 500 100 700 260 850 140 C 1000 30 1150 180 1250 150"
+              stroke="url(#goldGradient)"
+              strokeWidth="3.5"
+              fill="none"
+              strokeLinecap="round"
+              opacity="0.85"
+            />
+            <path
+              d="M 50 220 Q 200 80 400 200 T 800 180 T 1150 250"
+              stroke="url(#goldGradient)"
+              strokeWidth="2"
+              fill="none"
+              strokeLinecap="round"
+              opacity="0.6"
+            />
+          </svg>
+        </div>
+
         <div className="home-logo-container">
           <img src={logoImg} alt="Logo" className="home-logo" />
         </div>
 
-        {/* טקסט קעור מתחת ללוגו באמצעות SVG */}
         <div className="curved-text-container">
           <svg viewBox="0 0 500 150" className="curved-svg">
-            <path
-              id="curve"
-              fill="transparent"
-              d="M 50 20 Q 250 200 450 20"
-            />
+            <path id="curve" fill="transparent" d="M 50 20 Q 250 200 450 20" />
             <text className="curved-text-content">
               <textPath href="#curve" startOffset="50%" textAnchor="middle">
                 הבית השלם של הילדים.
@@ -154,6 +276,9 @@ export const Home: React.FC<HomePageProps> = ({ onNavigateToDonate }) => {
           לצד התמיכה החומרית, מתנדבי העמותה מעניקים לילדים מלווים מסורים, זמן איכות, אוזן קשבת והמון חום ואכפתיות.
           כלל השירותים והפעילויות ניתנים בחינם לחלוטין, במטרה להקל על ההורים ולהבטיח לכל ילד בית תומך ומחבק.
         </p>
+        <button className="contact-submit-btn" style={{ marginTop: '20px' }} onClick={handleOpenContact}>
+          לכל דבר מוזמנים ליצור איתנו קשר
+        </button>
       </section>
 
       {/* section העשייה שלנו */}
@@ -163,13 +288,10 @@ export const Home: React.FC<HomePageProps> = ({ onNavigateToDonate }) => {
         </div>
 
         <div className="cards-grid">
-          {/* כרטיס 1 */}
           <div className="flip-card">
             <div className="flip-card-inner">
               <div className="flip-card-front">
-                <div className="card-image-wrapper">
-                  {/* מקום לתמונה בעתיד */}
-                </div>
+                <div className="card-image-wrapper"></div>
                 <div className="card-front-title">תמיכה חומרית וציוד</div>
               </div>
               <div className="flip-card-back">
@@ -180,7 +302,6 @@ export const Home: React.FC<HomePageProps> = ({ onNavigateToDonate }) => {
             </div>
           </div>
 
-          {/* כרטיס 2 - חונכות וזמן איכות */}
           <div className="flip-card">
             <div className="flip-card-inner">
               <div className="flip-card-front">
@@ -197,13 +318,10 @@ export const Home: React.FC<HomePageProps> = ({ onNavigateToDonate }) => {
             </div>
           </div>
 
-          {/* כרטיס 3 */}
           <div className="flip-card">
             <div className="flip-card-inner">
               <div className="flip-card-front">
-                <div className="card-image-wrapper">
-                  {/* מקום לתמונה בעתיד */}
-                </div>
+                <div className="card-image-wrapper"></div>
                 <div className="card-front-title">פעילויות וימי כיף</div>
               </div>
               <div className="flip-card-back">
@@ -214,7 +332,6 @@ export const Home: React.FC<HomePageProps> = ({ onNavigateToDonate }) => {
             </div>
           </div>
 
-          {/* כרטיס 4 - סיוע לימודי */}
           <div className="flip-card">
             <div className="flip-card-inner">
               <div className="flip-card-front">
@@ -231,7 +348,6 @@ export const Home: React.FC<HomePageProps> = ({ onNavigateToDonate }) => {
             </div>
           </div>
 
-          {/* כרטיס 5 - סדנאות והעצמה */}
           <div className="flip-card">
             <div className="flip-card-inner">
               <div className="flip-card-front">
@@ -248,13 +364,10 @@ export const Home: React.FC<HomePageProps> = ({ onNavigateToDonate }) => {
             </div>
           </div>
 
-          {/* כרטיס 6 */}
           <div className="flip-card">
             <div className="flip-card-inner">
               <div className="flip-card-front">
-                <div className="card-image-wrapper">
-                  {/* מקום לתמונה בעתיד */}
-                </div>
+                <div className="card-image-wrapper"></div>
                 <div className="card-front-title">ערכות חג ומתנות</div>
               </div>
               <div className="flip-card-back">
@@ -267,7 +380,7 @@ export const Home: React.FC<HomePageProps> = ({ onNavigateToDonate }) => {
         </div>
       </section>
 
-      {/* section גלריה - העמותה בפעילות */}
+      {/* section גלריה */}
       <section
         id="gallery"
         ref={galleryRef}
@@ -367,117 +480,91 @@ export const Home: React.FC<HomePageProps> = ({ onNavigateToDonate }) => {
 
       {/* section תרומה */}
       <section id="donate" className="donate-section">
-        <div className="donate-card">
+        <div className="donate-container-box">
           <h2 className="donate-section-title">שותפים לשינוי</h2>
           <p className="donate-section-subtitle">
             בזכות התרומה שלכם, אנחנו יכולים להמשיך להעניק חום, בית, שמחה ותמיכה מלאה לילדים.
           </p>
-          <button className="donate-credit-btn" onClick={handleNavigateToDonate}>
-            לתרומה בכרטיס אשראי
-          </button>
+
+          <div className="donate-cards-grid-layout">
+            {/* שורה עליונה - 3 כרטיסים */}
+            <div className="donate-row top-row">
+              <div className="donate-card-box">
+                <div className="donate-card-icon-svg">
+                  <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2zm0-4H7V7h10v2zm-4 8H7v-2h6v2z"/></svg>
+                </div>
+                <h3 className="donate-card-title-text">תרומה בהוראת קבע</h3>
+                <button className="donate-card-action-btn" onClick={() => setActiveDonateModal('horatKava')}>
+                  לתרומה &larr;
+                </button>
+              </div>
+
+              <div className="donate-card-box">
+                <div className="donate-card-icon-svg">
+                  <svg viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
+                </div>
+                <h3 className="donate-card-title-text">תרומה בביט</h3>
+                <button className="donate-card-action-btn" onClick={handleNavigateToDonate}>
+                  לתרומה &larr;
+                </button>
+              </div>
+
+              <div className="donate-card-box featured">
+                <div className="donate-card-icon-svg">
+                  <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>
+                </div>
+                <h3 className="donate-card-title-text">תרומה בכרטיס אשראי</h3>
+                <button className="donate-card-action-btn" onClick={handleNavigateToDonate}>
+                  לתרומה &larr;
+                </button>
+              </div>
+            </div>
+
+            {/* שורה תחתונה - 2 כרטיסים */}
+            <div className="donate-row bottom-row">
+              <div className="donate-card-box">
+                <div className="donate-card-icon-svg">
+                  <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                </div>
+                <h3 className="donate-card-title-text">תרומה בשיחת טלפון</h3>
+                <div className="donate-card-text-details">
+                  בטלפון מס': <strong>0538207000</strong>
+                </div>
+                <button className="donate-card-action-btn" onClick={() => setActiveDonateModal('phone')}>
+                  לתרומה &larr;
+                </button>
+              </div>
+
+              <div className="donate-card-box">
+                <div className="donate-card-icon-svg">
+                  <svg viewBox="0 0 24 24"><path d="M4 10h3v7H4zm6.5 0h3v7h-3zM2 19h20v3H2zm15-9h3v7h-3zM12 1L2 6v2h20V6z"/></svg>
+                </div>
+                <h3 className="donate-card-title-text">תרומה בהעברה בנקאית</h3>
+                <div className="donate-card-text-details">
+                  מזרחי טפחות סניף <strong>430</strong> | מספר חשבון <strong>363197</strong><br />
+                  ע"ש תמיד לצידכם ע"ר
+                </div>
+                <button className="donate-card-action-btn" onClick={() => setActiveDonateModal('bank')}>
+                  לתרומה &larr;
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* סעיף צור קשר בתחתית העמוד */}
+      {/* סעיף צור קשר בתחתית */}
       <section id="contact" className="contact-section">
         <div className="contact-card">
           <h2 className="contact-title">לכל שאלה מוזמנים ליצור איתנו קשר</h2>
           <p className="contact-subtitle">
             אנחנו כאן לכל פנייה, שרבוט או מחשבה. נשמח לחזור אליכם בהקדם!
           </p>
-
-          {bottomForm.formState.isSubmitSuccessful && (
-            <div className="success-message">
-              הודעתך נשלחה בהצלחה! נחזור אליך בהקדם.
-            </div>
-          )}
-
-          <form onSubmit={bottomForm.handleSubmit(onSubmitBottom)} className="contact-form" noValidate>
-            <div className="form-group">
-              <input
-                id="bottom-firstName"
-                type="text"
-                placeholder="שם פרטי"
-                {...bottomForm.register('firstName', { required: 'שדה חובה' })}
-                className={bottomForm.formState.errors.firstName ? 'input-error' : ''}
-              />
-              {bottomForm.formState.errors.firstName && (
-                <span className="error-msg">{bottomForm.formState.errors.firstName.message}</span>
-              )}
-            </div>
-
-            <div className="form-group">
-              <input
-                id="bottom-lastName"
-                type="text"
-                placeholder="שם משפחה"
-                {...bottomForm.register('lastName', { required: 'שדה חובה' })}
-                className={bottomForm.formState.errors.lastName ? 'input-error' : ''}
-              />
-              {bottomForm.formState.errors.lastName && (
-                <span className="error-msg">{bottomForm.formState.errors.lastName.message}</span>
-              )}
-            </div>
-
-            <div className="form-group">
-              <input
-                id="bottom-email"
-                type="email"
-                placeholder="אימייל"
-                {...bottomForm.register('email', {
-                  required: 'שדה חובה',
-                  pattern: {
-                    value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-                    message: 'כתובת אימייל לא תקינה',
-                  },
-                })}
-                className={bottomForm.formState.errors.email ? 'input-error' : ''}
-              />
-              {bottomForm.formState.errors.email && (
-                <span className="error-msg">{bottomForm.formState.errors.email.message}</span>
-              )}
-            </div>
-
-            <div className="form-group">
-              <input
-                id="bottom-phone"
-                type="tel"
-                placeholder="מספר טלפון"
-                {...bottomForm.register('phone', {
-                  required: 'שדה חובה',
-                  pattern: {
-                    value: /^0\d{8,9}$/,
-                    message: 'מספר טלפון לא תקין',
-                  },
-                })}
-                className={bottomForm.formState.errors.phone ? 'input-error' : ''}
-              />
-              {bottomForm.formState.errors.phone && (
-                <span className="error-msg">{bottomForm.formState.errors.phone.message}</span>
-              )}
-            </div>
-
-            <div className="form-group">
-              <textarea
-                id="bottom-message"
-                rows={4}
-                placeholder="כתוב את הודעתך כאן..."
-                {...bottomForm.register('message', { required: 'שדה חובה' })}
-                className={bottomForm.formState.errors.message ? 'input-error' : ''}
-              />
-              {bottomForm.formState.errors.message && (
-                <span className="error-msg">{bottomForm.formState.errors.message.message}</span>
-              )}
-            </div>
-
-            <button type="submit" className="contact-submit-btn">
-              שלח הודעה
-            </button>
-          </form>
+          <ContactForm idPrefix="bottom" onSubmit={onSubmitBottom} />
         </div>
       </section>
 
-      {/* Modal - נפתח בלחיצה ב-Navbar */}
+      {/* Modal צור קשר */}
       {isContactOpen && (
         <div className="modal-overlay" onClick={handleCloseContact}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
@@ -489,89 +576,78 @@ export const Home: React.FC<HomePageProps> = ({ onNavigateToDonate }) => {
             <p className="contact-subtitle">
               אנחנו כאן לכל פנייה, שרבוט או מחשבה.
             </p>
+            <ContactForm idPrefix="modal" onSubmit={onSubmitModal} />
+          </div>
+        </div>
+      )}
 
-            <form onSubmit={modalForm.handleSubmit(onSubmitModal)} className="contact-form" noValidate>
-              <div className="form-group">
-                <input
-                  id="modal-firstName"
-                  type="text"
-                  placeholder="שם פרטי"
-                  {...modalForm.register('firstName', { required: 'שדה חובה' })}
-                  className={modalForm.formState.errors.firstName ? 'input-error' : ''}
-                />
-                {modalForm.formState.errors.firstName && (
-                  <span className="error-msg">{modalForm.formState.errors.firstName.message}</span>
-                )}
-              </div>
+      {/* Modals עבור אפשרויות התרומה */}
 
-              <div className="form-group">
-                <input
-                  id="modal-lastName"
-                  type="text"
-                  placeholder="שם משפחה"
-                  {...modalForm.register('lastName', { required: 'שדה חובה' })}
-                  className={modalForm.formState.errors.lastName ? 'input-error' : ''}
-                />
-                {modalForm.formState.errors.lastName && (
-                  <span className="error-msg">{modalForm.formState.errors.lastName.message}</span>
-                )}
-              </div>
+      {/* מודאל העברה בנקאית */}
+      {activeDonateModal === 'bank' && (
+        <div className="modal-overlay" onClick={() => setActiveDonateModal(null)}>
+          <div className="modal-content donate-modal-box" onClick={(e) => e.stopPropagation()}>
+            <button className="modal-close-btn" onClick={() => setActiveDonateModal(null)}>
+              &times;
+            </button>
+            <div className="donate-modal-icon">🏦</div>
+            <h2 className="contact-title">פרטים להעברה בנקאית</h2>
+            <div className="bank-details-box">
+              <p><strong>שם החשבון:</strong> תמיד לצידכם ע"ר</p>
+              <p><strong>בנק:</strong> מזרחי טפחות</p>
+              <p><strong>סניף:</strong> 430</p>
+              <p><strong>מספר חשבון:</strong> 363197</p>
+            </div>
+            <p className="donate-modal-note">
+              לאחר העברת התרומה, מומלץ ליצור עמנו קשר לקבלת קבלה מוכרת במס (סעיף 46).
+            </p>
+          </div>
+        </div>
+      )}
 
-              <div className="form-group">
-                <input
-                  id="modal-email"
-                  type="email"
-                  placeholder="אימייל"
-                  {...modalForm.register('email', {
-                    required: 'שדה חובה',
-                    pattern: {
-                      value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-                      message: 'כתובת אימייל לא תקינה',
-                    },
-                  })}
-                  className={modalForm.formState.errors.email ? 'input-error' : ''}
-                />
-                {modalForm.formState.errors.email && (
-                  <span className="error-msg">{modalForm.formState.errors.email.message}</span>
-                )}
-              </div>
+      {/* מודאל הוראת קבע */}
+      {activeDonateModal === 'horatKava' && (
+        <div className="modal-overlay" onClick={() => setActiveDonateModal(null)}>
+          <div className="modal-content donate-modal-box" onClick={(e) => e.stopPropagation()}>
+            <button className="modal-close-btn" onClick={() => setActiveDonateModal(null)}>
+              &times;
+            </button>
+            <div className="donate-modal-icon">📜</div>
+            <h2 className="contact-title">הוראת קבע בנקאית</h2>
+            <p className="contact-subtitle">
+              להקמת הרשאה לחיוב חשבון ישירות בבנק שלכם:
+            </p>
 
-              <div className="form-group">
-                <input
-                  id="modal-phone"
-                  type="tel"
-                  placeholder="מספר טלפון"
-                  {...modalForm.register('phone', {
-                    required: 'שדה חובה',
-                    pattern: {
-                      value: /^0\d{8,9}$/,
-                      message: 'מספר טלפון לא תקין',
-                    },
-                  })}
-                  className={modalForm.formState.errors.phone ? 'input-error' : ''}
-                />
-                {modalForm.formState.errors.phone && (
-                  <span className="error-msg">{modalForm.formState.errors.phone.message}</span>
-                )}
-              </div>
+            <div className="bank-details-box">
+              <p><strong>שם החשבון:</strong> תמיד לצידכם ע"ר</p>
+              <p><strong>בנק:</strong> מזרחי טפחות (20)</p>
+              <p><strong>סניף:</strong> 430</p>
+              <p><strong>מספר חשבון:</strong> 363197</p>
+            </div>
 
-              <div className="form-group">
-                <textarea
-                  id="modal-message"
-                  rows={4}
-                  placeholder="כתוב את הודעתך כאן..."
-                  {...modalForm.register('message', { required: 'שדה חובה' })}
-                  className={modalForm.formState.errors.message ? 'input-error' : ''}
-                />
-                {modalForm.formState.errors.message && (
-                  <span className="error-msg">{modalForm.formState.errors.message.message}</span>
-                )}
-              </div>
+            <button className="contact-submit-btn" onClick={() => setActiveDonateModal(null)}>
+              אישור
+            </button>
+          </div>
+        </div>
+      )}
 
-              <button type="submit" className="contact-submit-btn">
-                שלח הודעה
-              </button>
-            </form>
+      {/* מודאל תרומה בטלפון */}
+      {activeDonateModal === 'phone' && (
+        <div className="modal-overlay" onClick={() => setActiveDonateModal(null)}>
+          <div className="modal-content donate-modal-box" onClick={(e) => e.stopPropagation()}>
+            <button className="modal-close-btn" onClick={() => setActiveDonateModal(null)}>
+              &times;
+            </button>
+            <div className="donate-modal-icon">📞</div>
+            <h2 className="contact-title">תרומה טלפונית</h2>
+            <p className="contact-subtitle">
+              ניתן לתרום במוקד הטלפוני המאובטח שלנו:
+            </p>
+            <a href="tel:0538207000" className="phone-display-link">
+              053-8207000
+            </a>
+            <p className="donate-modal-note">זמינים עבורכם א'-ה' 09:00 - 18:00</p>
           </div>
         </div>
       )}
