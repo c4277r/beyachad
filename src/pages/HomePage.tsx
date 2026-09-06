@@ -2,11 +2,14 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import Navbar from '../components/Navbar';
 import logoImg from '../images/logo.png';
+import { DonateModal, type DonateModalType } from './DonateModel';
+import { FlipCard } from './FlipCard';
 
 // יבוא התמונות לכרטיסי העשייה
 import educationalImg from '../images/Educational assistance.png';
 import mentoringImg from '../images/Mentoring.png';
 import workshopsImg from '../images/Workshops.png';
+import Kits from '../images/Kits.png';
 
 // יבוא התמונות לגלריה
 import img0 from '../images/activity.png';
@@ -36,9 +39,6 @@ interface HomePageProps {
   onNavigateToDonate?: () => void;
 }
 
-type DonateModalType = 'bank' | 'horatKava' | 'phone' | null;
-
-// רכיב פנימי שמשומש מחדש בטופס (למניעת כפילות קוד)
 interface ContactFormProps {
   idPrefix: string;
   onSubmit: SubmitHandler<IContactInput>;
@@ -139,43 +139,58 @@ export const Home: React.FC<HomePageProps> = ({ onNavigateToDonate }) => {
   const [isGalleryVisible, setIsGalleryVisible] = useState(false);
   const galleryRef = useRef<HTMLElement | null>(null);
 
+  // סגירת מודאל צור קשר בלחיצה על מקש ESC
   useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsContactOpen(false);
+      }
+    };
+
+    if (isContactOpen) {
+      window.addEventListener('keydown', handleKeyDown);
+    }
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isContactOpen]);
+
+  // IntersectionObserver לטעינה ואנימציה של הגלריה
+  useEffect(() => {
+    const target = galleryRef.current;
+    if (!target) return;
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsGalleryVisible(true);
-          if (galleryRef.current) {
-            observer.unobserve(galleryRef.current);
-          }
+          observer.disconnect();
         }
       },
       { threshold: 0.15 }
     );
 
-    if (galleryRef.current) {
-      observer.observe(galleryRef.current);
-    }
+    observer.observe(target);
 
     return () => {
-      if (galleryRef.current) {
-        observer.unobserve(galleryRef.current);
-      }
+      observer.disconnect();
     };
   }, []);
 
   const galleryImages = [
     { id: 0, src: img0, alt: 'עמותה בפעילות' },
-    { id: 1, src: img1, alt: 'עמותה בפעילות 1' },
-    { id: 2, src: img2, alt: 'עמותה בפעילות 2' },
-    { id: 3, src: img3, alt: 'עמותה בפעילות 3' },
-    { id: 4, src: img4, alt: 'עמותה בפעילות 4' },
-    { id: 5, src: img5, alt: 'עמותה בפעילות 5' },
-    { id: 6, src: img6, alt: 'עמותה בפעילות 6' },
-    { id: 7, src: img7, alt: 'עמותה בפעילות 7' },
-    { id: 9, src: img9, alt: 'עמותה בפעילות 9' },
-    { id: 10, src: img10, alt: 'עמותה בפעילות 10' },
-    { id: 11, src: img11, alt: 'עמותה בפעילות 11' },
-    { id: 12, src: img12, alt: 'עמותה בפעילות 12' },
+    { id: 1, src: img1, alt: 'עמותה בפעילות' },
+    { id: 2, src: img2, alt: 'עמותה בפעילות' },
+    { id: 3, src: img3, alt: 'עמותה בפעילות' },
+    { id: 4, src: img4, alt: 'עמותה בפעילות' },
+    { id: 5, src: img5, alt: 'עמותה בפעילות' },
+    { id: 6, src: img6, alt: 'עמותה בפעילות' },
+    { id: 7, src: img7, alt: 'עמותה בפעילות' },
+    { id: 9, src: img9, alt: 'עמותה בפעילות' },
+    { id: 10, src: img10, alt: 'עמותה בפעילות' },
+    { id: 11, src: img11, alt: 'עמותה בפעילות' },
+    { id: 12, src: img12, alt: 'עמותה בפעילות' },
   ];
 
   const onSubmitModal: SubmitHandler<IContactInput> = (data) => {
@@ -187,13 +202,8 @@ export const Home: React.FC<HomePageProps> = ({ onNavigateToDonate }) => {
     console.log('נתוני טופס תחתית העמוד שנשלחו:', data);
   };
 
-  const handleOpenContact = () => {
-    setIsContactOpen(true);
-  };
-
-  const handleCloseContact = () => {
-    setIsContactOpen(false);
-  };
+  const handleOpenContact = () => setIsContactOpen(true);
+  const handleCloseContact = () => setIsContactOpen(false);
 
   const handleNavigateToDonate = () => {
     if (onNavigateToDonate) {
@@ -207,7 +217,6 @@ export const Home: React.FC<HomePageProps> = ({ onNavigateToDonate }) => {
 
       {/* Hero Section */}
       <main className="home-hero">
-        {/* אלמנט SVG של עיטורי זהב זורמים ועשירים לרוחב העמוד */}
         <div className="gold-decorations-wrapper">
           <svg
             viewBox="0 0 1200 300"
@@ -224,7 +233,6 @@ export const Home: React.FC<HomePageProps> = ({ onNavigateToDonate }) => {
                 <stop offset="100%" stopColor="#E6C875" />
               </linearGradient>
             </defs>
-            {/* קווי סלסול ועיקולים מרכזיים בסגנון התמונה */}
             <path
               d="M -50 180 Q 150 290 300 150 T 600 120 T 900 220 T 1250 100"
               stroke="url(#goldGradient)"
@@ -288,95 +296,38 @@ export const Home: React.FC<HomePageProps> = ({ onNavigateToDonate }) => {
         </div>
 
         <div className="cards-grid">
-          <div className="flip-card">
-            <div className="flip-card-inner">
-              <div className="flip-card-front">
-                <div className="card-image-wrapper"></div>
-                <div className="card-front-title">תמיכה חומרית וציוד</div>
-              </div>
-              <div className="flip-card-back">
-                <p className="card-back-text">
-                  דואגים לכל הצרכים הפיזיים: מארוחות חמות וביגוד איכותי ועד למשחקים ומתנות שמשמחות את הלב.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="flip-card">
-            <div className="flip-card-inner">
-              <div className="flip-card-front">
-                <div className="card-image-wrapper">
-                  <img src={mentoringImg} alt="חונכות וזמן איכות" className="card-image" />
-                </div>
-                <div className="card-front-title">חונכות וזמן איכות</div>
-              </div>
-              <div className="flip-card-back">
-                <p className="card-back-text">
-                  מלווים מסורים שמעניקים לילדים יחס אישי, אוזן קשבת, עזרה בלימודים והמון חום ואכפתיות.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="flip-card">
-            <div className="flip-card-inner">
-              <div className="flip-card-front">
-                <div className="card-image-wrapper"></div>
-                <div className="card-front-title">פעילויות וימי כיף</div>
-              </div>
-              <div className="flip-card-back">
-                <p className="card-back-text">
-                  מארגנים ימי שיא, סדנאות חווייתיים ואירועים מיוחדים כדי להעניק לילדים רגעים של שמחה וגיבוש.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="flip-card">
-            <div className="flip-card-inner">
-              <div className="flip-card-front">
-                <div className="card-image-wrapper">
-                  <img src={educationalImg} alt="סיוע לימודי" className="card-image" />
-                </div>
-                <div className="card-front-title">סיוע לימודי</div>
-              </div>
-              <div className="flip-card-back">
-                <p className="card-back-text">
-                  מערך עזרה בהכנת שיעורי בית, תגבורים לימודיים והכנה למבחנים כדי להבטיח הצלחה וביטחון עצמי.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="flip-card">
-            <div className="flip-card-inner">
-              <div className="flip-card-front">
-                <div className="card-image-wrapper">
-                  <img src={workshopsImg} alt="סדנאות והעצמה" className="card-image" />
-                </div>
-                <div className="card-front-title">סדנאות והעצמה</div>
-              </div>
-              <div className="flip-card-back">
-                <p className="card-back-text">
-                  חוגים יצירתיים, סדנאות מיומנויות חיים ופעילויות המעניקות לילדים כלים להתפתחות אישית ורגשית.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="flip-card">
-            <div className="flip-card-inner">
-              <div className="flip-card-front">
-                <div className="card-image-wrapper"></div>
-                <div className="card-front-title">ערכות חג ומתנות</div>
-              </div>
-              <div className="flip-card-back">
-                <p className="card-back-text">
-                  חלוקת ערכות חגיגיות, מתנות ימי הולדת והפתעות שמביאות אור וחיוך לכל בית.
-                </p>
-              </div>
-            </div>
-          </div>
+          <FlipCard
+            title="תמיכה חומרית וציוד"
+            text="דואגים לכל הצרכים הפיזיים: מארוחות חמות וביגוד איכותי ועד למשחקים ומתנות שמשמחות את הלב."
+          />
+          <FlipCard
+            title="חונכות וזמן איכות"
+            text="מלווים מסורים שמעניקים לילדים יחס אישי, אוזן קשבת, עזרה בלימודים והמון חום ואכפתיות."
+            imgSrc={mentoringImg}
+            imgAlt="חונכות וזמן איכות"
+          />
+          <FlipCard
+            title="פעילויות וימי כיף"
+            text="מארגנים ימי שיא, סדנאות חווייתיים ואירועים מיוחדים כדי להעניק לילדים רגעים של שמחה וגיבוש."
+          />
+          <FlipCard
+            title="סיוע לימודי"
+            text="מערך עזרה בהכנת שיעורי בית, תגבורים לימודיים והכנה למבחנים כדי להבטיח הצלחה וביטחון עצמי."
+            imgSrc={educationalImg}
+            imgAlt="סיוע לימודי"
+          />
+          <FlipCard
+            title="סדנאות והעצמה"
+            text="חוגים יצירתיים, סדנאות מיומנויות חיים ופעילויות המעניקות לילדים כלים להתפתחות אישית ורגשית."
+            imgSrc={workshopsImg}
+            imgAlt="סדנאות והעצמה"
+          />
+          <FlipCard
+            title="ערכות חג ומתנות"
+            text="חלוקת ערכות חגיגיות, מתנות ימי הולדת והפתעות שמביאות אור וחיוך לכל בית."
+            imgSrc={Kits}
+            imgAlt="ערכות חג ומתנות"
+          />
         </div>
       </section>
 
@@ -394,10 +345,13 @@ export const Home: React.FC<HomePageProps> = ({ onNavigateToDonate }) => {
               className="gallery-item"
               style={{ '--i': index } as React.CSSProperties}
             >
-              <img src={image.src} alt={image.alt} className="gallery-image" />
-              <div className="gallery-overlay">
-                <span>{image.alt}</span>
-              </div>
+              <img 
+                src={image.src} 
+                alt={image.alt} 
+                className="gallery-image" 
+                loading="lazy" 
+              />
+              <div className="gallery-overlay"></div>
             </div>
           ))}
         </div>
@@ -487,7 +441,6 @@ export const Home: React.FC<HomePageProps> = ({ onNavigateToDonate }) => {
           </p>
 
           <div className="donate-cards-grid-layout">
-            {/* שורה עליונה - 3 כרטיסים */}
             <div className="donate-row top-row">
               <div className="donate-card-box">
                 <div className="donate-card-icon-svg">
@@ -520,7 +473,6 @@ export const Home: React.FC<HomePageProps> = ({ onNavigateToDonate }) => {
               </div>
             </div>
 
-            {/* שורה תחתונה - 2 כרטיסים */}
             <div className="donate-row bottom-row">
               <div className="donate-card-box">
                 <div className="donate-card-icon-svg">
@@ -568,7 +520,7 @@ export const Home: React.FC<HomePageProps> = ({ onNavigateToDonate }) => {
       {isContactOpen && (
         <div className="modal-overlay" onClick={handleCloseContact}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close-btn" onClick={handleCloseContact}>
+            <button className="modal-close-btn" onClick={handleCloseContact} aria-label="סגור">
               &times;
             </button>
 
@@ -581,76 +533,11 @@ export const Home: React.FC<HomePageProps> = ({ onNavigateToDonate }) => {
         </div>
       )}
 
-      {/* Modals עבור אפשרויות התרומה */}
-
-      {/* מודאל העברה בנקאית */}
-      {activeDonateModal === 'bank' && (
-        <div className="modal-overlay" onClick={() => setActiveDonateModal(null)}>
-          <div className="modal-content donate-modal-box" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close-btn" onClick={() => setActiveDonateModal(null)}>
-              &times;
-            </button>
-            <div className="donate-modal-icon">🏦</div>
-            <h2 className="contact-title">פרטים להעברה בנקאית</h2>
-            <div className="bank-details-box">
-              <p><strong>שם החשבון:</strong> תמיד לצידכם ע"ר</p>
-              <p><strong>בנק:</strong> מזרחי טפחות</p>
-              <p><strong>סניף:</strong> 430</p>
-              <p><strong>מספר חשבון:</strong> 363197</p>
-            </div>
-            <p className="donate-modal-note">
-              לאחר העברת התרומה, מומלץ ליצור עמנו קשר לקבלת קבלה מוכרת במס (סעיף 46).
-            </p>
-          </div>
-        </div>
-      )}
-
-      {/* מודאל הוראת קבע */}
-      {activeDonateModal === 'horatKava' && (
-        <div className="modal-overlay" onClick={() => setActiveDonateModal(null)}>
-          <div className="modal-content donate-modal-box" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close-btn" onClick={() => setActiveDonateModal(null)}>
-              &times;
-            </button>
-            <div className="donate-modal-icon">📜</div>
-            <h2 className="contact-title">הוראת קבע בנקאית</h2>
-            <p className="contact-subtitle">
-              להקמת הרשאה לחיוב חשבון ישירות בבנק שלכם:
-            </p>
-
-            <div className="bank-details-box">
-              <p><strong>שם החשבון:</strong> תמיד לצידכם ע"ר</p>
-              <p><strong>בנק:</strong> מזרחי טפחות (20)</p>
-              <p><strong>סניף:</strong> 430</p>
-              <p><strong>מספר חשבון:</strong> 363197</p>
-            </div>
-
-            <button className="contact-submit-btn" onClick={() => setActiveDonateModal(null)}>
-              אישור
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* מודאל תרומה בטלפון */}
-      {activeDonateModal === 'phone' && (
-        <div className="modal-overlay" onClick={() => setActiveDonateModal(null)}>
-          <div className="modal-content donate-modal-box" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close-btn" onClick={() => setActiveDonateModal(null)}>
-              &times;
-            </button>
-            <div className="donate-modal-icon">📞</div>
-            <h2 className="contact-title">תרומה טלפונית</h2>
-            <p className="contact-subtitle">
-              ניתן לתרום במוקד הטלפוני המאובטח שלנו:
-            </p>
-            <a href="tel:0538207000" className="phone-display-link">
-              053-8207000
-            </a>
-            <p className="donate-modal-note">זמינים עבורכם א'-ה' 09:00 - 18:00</p>
-          </div>
-        </div>
-      )}
+      {/* רכיב מודאל תרומות מופרד */}
+      <DonateModal
+        type={activeDonateModal}
+        onClose={() => setActiveDonateModal(null)}
+      />
     </div>
   );
 };
