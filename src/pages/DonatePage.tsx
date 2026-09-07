@@ -42,7 +42,7 @@ export const DonatePage: React.FC<DonatePageProps> = ({ onNavigateToHome }) => {
     setValue('amount', Number(val));
   };
 
-  const finalAmount = selectedAmount || Number(customAmount);
+  const finalAmount = selectedAmount ?? Number(customAmount);
 
   const handleConfirmAmount = (e: React.FormEvent) => {
     e.preventDefault();
@@ -51,17 +51,13 @@ export const DonatePage: React.FC<DonatePageProps> = ({ onNavigateToHome }) => {
     }
   };
 
-  const onSubmitPayment: SubmitHandler<IDonateCreditCardInput> = (data) => {
-    console.log('נתוני תרומה שנשלחו בבטחה:', {
-      ...data,
-      amount: finalAmount,
-    });
-    alert(`תודה רבה על תרומתך בסך ₪${finalAmount}!`);
+  const onSubmitPayment: SubmitHandler<IDonateCreditCardInput> = () => {
+    alert('התשלום דורש חיבור לספק סליקה מאובטח. לא בוצע חיוב.');
   };
 
   return (
     <div className="donate-page-container">
-      <Navbar />
+      <Navbar isDonationPage onNavigateToHome={onNavigateToHome} />
 
       <main className="donate-main">
         <div className="donate-card-box">

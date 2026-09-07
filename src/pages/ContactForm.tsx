@@ -12,11 +12,13 @@ export interface IContactInput {
 interface ContactFormProps {
   onSubmitSuccess?: () => void;
   idPrefix?: string;
+  onSubmit?: SubmitHandler<IContactInput>;
 }
 
 export const ContactForm: React.FC<ContactFormProps> = ({
   onSubmitSuccess,
   idPrefix = 'form',
+  onSubmit: onSubmitProp,
 }) => {
   const {
     register,
@@ -26,7 +28,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
   } = useForm<IContactInput>();
 
   const onSubmit: SubmitHandler<IContactInput> = (data) => {
-    console.log('נתוני טופס שנשלחו:', data);
+    onSubmitProp?.(data);
     reset();
     if (onSubmitSuccess) {
       onSubmitSuccess();
@@ -42,6 +44,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       )}
 
       <div className="form-group">
+        <label htmlFor={`${idPrefix}-firstName`}>שם פרטי</label>
         <input
           id={`${idPrefix}-firstName`}
           type="text"
@@ -55,6 +58,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       </div>
 
       <div className="form-group">
+        <label htmlFor={`${idPrefix}-lastName`}>שם משפחה</label>
         <input
           id={`${idPrefix}-lastName`}
           type="text"
@@ -68,6 +72,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       </div>
 
       <div className="form-group">
+        <label htmlFor={`${idPrefix}-email`}>אימייל</label>
         <input
           id={`${idPrefix}-email`}
           type="email"
@@ -87,6 +92,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       </div>
 
       <div className="form-group">
+        <label htmlFor={`${idPrefix}-phone`}>מספר טלפון</label>
         <input
           id={`${idPrefix}-phone`}
           type="tel"
@@ -106,6 +112,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       </div>
 
       <div className="form-group">
+        <label htmlFor={`${idPrefix}-message`}>הודעה</label>
         <textarea
           id={`${idPrefix}-message`}
           rows={4}

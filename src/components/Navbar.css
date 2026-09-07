@@ -63,3 +63,9 @@
 .donate-button:hover {
   background-color: #5c1b6b;
 }
+
+.nav-button:disabled {
+  opacity: 0.65;
+  cursor: default;
+  transform: none;
+}

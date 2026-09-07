@@ -1,19 +1,30 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Home from './pages/HomePage';
 import DonatePage from './pages/DonatePage';
 
 const App: React.FC = () => {
-  // מנהל את המצב של העמוד הנוכחי: 'home' או 'donate'
-  const [currentPage, setCurrentPage] = useState<'home' | 'donate'>('home');
+  const getPageFromLocation = (): 'home' | 'donate' =>
+    window.location.hash === '#donate' ? 'donate' : 'home';
+  const [currentPage, setCurrentPage] = useState<'home' | 'donate'>(getPageFromLocation);
+
+  useEffect(() => {
+    const handlePopState = () => setCurrentPage(getPageFromLocation());
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const navigate = (page: 'home' | 'donate') => {
+    window.history.pushState({}, '', page === 'donate' ? '#donate' : '#home');
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
 
   const navigateToDonate = () => {
-    setCurrentPage('donate');
-    window.scrollTo(0, 0); // מעביר את הגלילה לראש העמוד
+    navigate('donate');
   };
 
   const navigateToHome = () => {
-    setCurrentPage('home');
-    window.scrollTo(0, 0); // מעביר את הגלילה לראש העמוד
+    navigate('home');
   };
 
   return (

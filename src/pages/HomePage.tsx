@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useForm, type SubmitHandler } from 'react-hook-form';
+import { type SubmitHandler } from 'react-hook-form';
 import Navbar from '../components/Navbar';
+import { ContactForm, type IContactInput } from './ContactForm';
 import logoImg from '../images/logo.png';
 import { DonateModal, type DonateModalType } from './DonateModel';
 import { FlipCard } from './FlipCard';
@@ -27,111 +28,9 @@ import img12 from '../images/activity12.png';
 
 import './stylepages/HomePage.css';
 
-interface IContactInput {
-  firstName: string;
-  lastName: string;
-  email: string;
-  phone: string;
-  message: string;
-}
-
 interface HomePageProps {
   onNavigateToDonate?: () => void;
 }
-
-interface ContactFormProps {
-  idPrefix: string;
-  onSubmit: SubmitHandler<IContactInput>;
-}
-
-const ContactForm: React.FC<ContactFormProps> = ({ idPrefix, onSubmit }) => {
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitSuccessful },
-  } = useForm<IContactInput>();
-
-  return (
-    <form onSubmit={handleSubmit(onSubmit)} className="contact-form" noValidate>
-      {isSubmitSuccessful && (
-        <div className="success-message">
-          הודעתך נשלחה בהצלחה! נחזור אליך בהקדם.
-        </div>
-      )}
-
-      <div className="form-group">
-        <input
-          id={`${idPrefix}-firstName`}
-          type="text"
-          placeholder="שם פרטי"
-          {...register('firstName', { required: 'שדה חובה' })}
-          className={errors.firstName ? 'input-error' : ''}
-        />
-        {errors.firstName && <span className="error-msg">{errors.firstName.message}</span>}
-      </div>
-
-      <div className="form-group">
-        <input
-          id={`${idPrefix}-lastName`}
-          type="text"
-          placeholder="שם משפחה"
-          {...register('lastName', { required: 'שדה חובה' })}
-          className={errors.lastName ? 'input-error' : ''}
-        />
-        {errors.lastName && <span className="error-msg">{errors.lastName.message}</span>}
-      </div>
-
-      <div className="form-group">
-        <input
-          id={`${idPrefix}-email`}
-          type="email"
-          placeholder="אימייל"
-          {...register('email', {
-            required: 'שדה חובה',
-            pattern: {
-              value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-              message: 'כתובת אימייל לא תקינה',
-            },
-          })}
-          className={errors.email ? 'input-error' : ''}
-        />
-        {errors.email && <span className="error-msg">{errors.email.message}</span>}
-      </div>
-
-      <div className="form-group">
-        <input
-          id={`${idPrefix}-phone`}
-          type="tel"
-          placeholder="מספר טלפון"
-          {...register('phone', {
-            required: 'שדה חובה',
-            pattern: {
-              value: /^0\d{8,9}$/,
-              message: 'מספר טלפון לא תקין',
-            },
-          })}
-          className={errors.phone ? 'input-error' : ''}
-        />
-        {errors.phone && <span className="error-msg">{errors.phone.message}</span>}
-      </div>
-
-      <div className="form-group">
-        <textarea
-          id={`${idPrefix}-message`}
-          rows={4}
-          placeholder="כתוב את הודעתך כאן..."
-          {...register('message', { required: 'שדה חובה' })}
-          className={errors.message ? 'input-error' : ''}
-        />
-        {errors.message && <span className="error-msg">{errors.message.message}</span>}
-      </div>
-
-      <button type="submit" className="contact-submit-btn">
-        שלח הודעה
-      </button>
-    </form>
-  );
-};
 
 export const Home: React.FC<HomePageProps> = ({ onNavigateToDonate }) => {
   const [isContactOpen, setIsContactOpen] = useState(false);
@@ -194,12 +93,12 @@ export const Home: React.FC<HomePageProps> = ({ onNavigateToDonate }) => {
   ];
 
   const onSubmitModal: SubmitHandler<IContactInput> = (data) => {
-    console.log('נתוני טופס Modal שנשלחו:', data);
+    void data;
     setIsContactOpen(false);
   };
 
   const onSubmitBottom: SubmitHandler<IContactInput> = (data) => {
-    console.log('נתוני טופס תחתית העמוד שנשלחו:', data);
+    void data;
   };
 
   const handleOpenContact = () => setIsContactOpen(true);
@@ -349,7 +248,8 @@ export const Home: React.FC<HomePageProps> = ({ onNavigateToDonate }) => {
                 src={image.src} 
                 alt={image.alt} 
                 className="gallery-image" 
-                loading="lazy" 
+                loading="lazy"
+                decoding="async"
               />
               <div className="gallery-overlay"></div>
             </div>

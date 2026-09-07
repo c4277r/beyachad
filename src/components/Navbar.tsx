@@ -4,9 +4,16 @@ import './Navbar.css';
 interface NavbarProps {
   onOpenContact?: () => void;
   onNavigateToDonate?: () => void;
+  isDonationPage?: boolean;
+  onNavigateToHome?: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenContact, onNavigateToDonate }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  onOpenContact,
+  onNavigateToDonate,
+  isDonationPage = false,
+  onNavigateToHome,
+}) => {
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
@@ -27,8 +34,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact, onNavigateToDonat
   };
 
   return (
-    <nav className="navbar">
+    <nav className="navbar" aria-label="ניווט ראשי">
       <div className="navbar-menu">
+        {isDonationPage ? (
+          <button className="nav-button" onClick={onNavigateToHome}>
+            דף הבית
+          </button>
+        ) : (
+          <>
         <button 
           className="nav-button" 
           onClick={() => scrollToSection('about-us')}
@@ -70,12 +83,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact, onNavigateToDonat
         >
           צור קשר
         </button>
+          </>
+        )}
       </div>
 
       <div className="navbar-donate">
         <button 
           className="nav-button donate-button" 
           onClick={handleDonateClick}
+          disabled={isDonationPage}
         >
           תרום
         </button>
